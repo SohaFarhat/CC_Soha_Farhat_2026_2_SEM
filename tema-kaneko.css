@@ -1,0 +1,782 @@
+/* Cores e dimensões */
+:root {
+  --fundo: #f7f6fb;
+  --card: #fff;
+  --card-suave: #f4f0fc;
+  --texto: #231d32;
+  --texto-suave: #625970;
+  --borda: #d6cde5;
+  --borda-suave: #e7e0f0;
+  --primario: #6843c3;
+  --primario-claro: #eee7fb;
+  --acao: #623bbc;
+  --acao-hover: #502c9e;
+  --perigo-fundo: #fff1f3;
+  --perigo-texto: #a22544;
+  --sidebar: #241740;
+  --sidebar-texto: #eee8fa;
+  --sidebar-suave: #c8b9e2;
+  --sidebar-ativo: #432971;
+  --sombra-card: 0 4px 18px rgb(36 23 64 / 6%);
+  --largura-menu: 248px;
+  --espaco-pagina: clamp(16px, 2.4vw, 32px);
+}
+
+body.tema-escuro {
+  color-scheme: dark;
+  --fundo: #151020;
+  --card: #211932;
+  --card-suave: #2b2040;
+  --texto: #f4effa;
+  --texto-suave: #c9bdd9;
+  --borda: #534366;
+  --borda-suave: #3d3050;
+  --primario: #be9dfb;
+  --primario-claro: #372652;
+  --acao: #7547c6;
+  --acao-hover: #6e40bd;
+  --perigo-fundo: #3e2032;
+  --perigo-texto: #ffafc1;
+  --sidebar: #1d142e;
+  --sidebar-ativo: #3b285f;
+  --sombra-card: 0 4px 18px rgb(0 0 0 / 18%);
+}
+
+body {
+  background: var(--fundo);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Marca e menu lateral */
+#sistemaPrincipal .cabecalho {
+  width: var(--largura-menu);
+  min-width: var(--largura-menu);
+  padding: 18px 12px;
+  background: var(--sidebar);
+  border-right: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: none;
+}
+
+#sistemaPrincipal .cabecalho h1.marca-kaneko {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  font-size: 1.2rem;
+  letter-spacing: -.025em;
+}
+
+.marca-simbolo {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 10px;
+  background: #6b42c9;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+#sistemaPrincipal .menu-principal { gap: 4px; }
+
+#sistemaPrincipal .menu-titulo {
+  margin: 14px 0 5px;
+  padding-left: 12px;
+  color: var(--sidebar-suave);
+  font-size: .69rem;
+  letter-spacing: .1em;
+}
+
+#sistemaPrincipal .menu-btn {
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sidebar-texto);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+#sistemaPrincipal .menu-btn span[aria-hidden="true"] {
+  display: inline-block;
+  width: 1.5em;
+  margin-right: 5px;
+  text-align: center;
+  filter: grayscale(1);
+}
+
+#sistemaPrincipal .menu-btn:hover,
+#sistemaPrincipal .menu-btn.ativo {
+  background: var(--sidebar-ativo);
+  color: #fff;
+  box-shadow: none;
+  transform: none;
+}
+
+#sistemaPrincipal .menu-btn.ativo { border-left-color: #c7a8ff; }
+#sistemaPrincipal .cabecalho-direita { gap: 8px; }
+
+#sistemaPrincipal .btn-tema,
+#sistemaPrincipal #btnSair.btn-sair-menu {
+  background: transparent !important;
+  color: var(--sidebar-texto) !important;
+  border: 1px solid rgb(255 255 255 / 18%);
+  box-shadow: none;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+#sistemaPrincipal #btnSair.btn-sair-menu:hover,
+#sistemaPrincipal .btn-tema:hover {
+  background: var(--sidebar-ativo) !important;
+}
+
+/* Barra superior e área de trabalho */
+#sistemaPrincipal main,
+#sistemaPrincipal .barra-pagina {
+  width: calc(100% - var(--largura-menu));
+  margin-left: var(--largura-menu);
+}
+
+#sistemaPrincipal main { min-height: calc(100vh - 61px); }
+
+.barra-pagina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 61px;
+  padding: 10px var(--espaco-pagina);
+  background: var(--card);
+  border-bottom: 1px solid var(--borda-suave);
+}
+
+#tituloPagina {
+  margin-right: auto;
+  font-weight: 700;
+}
+
+#sistemaPrincipal .barra-pagina #dataHora {
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto-suave) !important;
+  font-size: .82rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#btnMenuMobile {
+  display: none;
+  padding: 7px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--card-suave);
+  color: var(--texto);
+}
+
+#sistemaPrincipal .dashboard-page,
+#sistemaPrincipal .cadastros-grid,
+#sistemaPrincipal #telaVenda .conteudo {
+  padding: var(--espaco-pagina);
+}
+
+#sistemaPrincipal .historico-card,
+#sistemaPrincipal .painel-compras {
+  margin: var(--espaco-pagina);
+}
+
+#sistemaPrincipal .dashboard-page,
+#sistemaPrincipal #telaVenda {
+  background: transparent;
+}
+
+#sistemaPrincipal .card,
+#sistemaPrincipal #telaVenda .card,
+#telaDashboard .dashboard-card {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--borda-suave);
+  border-radius: 14px;
+  box-shadow: var(--sombra-card);
+}
+
+#sistemaPrincipal #telaVenda .card:hover,
+#telaDashboard .dashboard-card:hover {
+  transform: none;
+}
+
+#sistemaPrincipal .card h2,
+#sistemaPrincipal .card h3 {
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+
+#sistemaPrincipal .card h2::before,
+#sistemaPrincipal .card h3::before {
+  display: none;
+}
+
+/* Dashboard */
+#telaDashboard .dashboard-header {
+  margin-bottom: 20px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--borda-suave);
+  border-radius: 14px;
+  background: linear-gradient(125deg, var(--card), var(--card-suave));
+}
+
+#telaDashboard .dashboard-header h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  font-weight: 780;
+}
+
+#telaDashboard .dashboard-header p { font-weight: 500; }
+
+#telaDashboard .dashboard-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+}
+
+#telaDashboard .dashboard-card { min-height: 118px; }
+
+#telaDashboard .dashboard-card::before,
+#telaDashboard .dashboard-card::after {
+  display: none;
+}
+
+#telaDashboard .dashboard-label,
+#telaDashboard .dashboard-card small {
+  font-weight: 600;
+}
+
+#telaDashboard .dashboard-card strong {
+  color: var(--texto);
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#telaDashboard .dashboard-card.destaque-verde { background: var(--primario-claro); }
+#telaDashboard .dashboard-card.destaque-verde strong { color: var(--primario); }
+#telaDashboard .dashboard-card.destaque-alerta strong { color: var(--perigo-texto); }
+
+/* Tabelas, campos e ações */
+#sistemaPrincipal .tabela-wrapper {
+  min-width: 0;
+  border-radius: 10px;
+}
+
+#sistemaPrincipal .painel-compras fieldset { border-color: var(--borda-suave); }
+.modal-consulta-selecao .modal-consulta-card { background: var(--card); }
+
+#sistemaPrincipal table,
+#sistemaPrincipal td {
+  background-color: var(--card);
+}
+
+#sistemaPrincipal td {
+  color: var(--texto);
+  border-bottom-color: var(--borda-suave);
+}
+
+#sistemaPrincipal th,
+.modal-consulta-selecao .modal-consulta-tabela th {
+  background: var(--card-suave);
+  color: var(--texto);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+#sistemaPrincipal tbody tr:hover td { background-color: var(--card-suave); }
+#sistemaPrincipal #telaVenda tbody tr.selecionado td { background-color: var(--primario-claro); }
+
+#sistemaPrincipal :is(input, select, textarea, .select-botao),
+.modal-consulta-selecao input,
+#telaLogin .login-card input {
+  background: var(--card);
+  border-color: var(--borda);
+  color: var(--texto);
+}
+
+#sistemaPrincipal :is(input[readonly], textarea[readonly]) {
+  background: var(--card-suave);
+}
+
+#sistemaPrincipal :is(button, input, select, textarea):focus-visible,
+#telaLogin :is(button, input):focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+#sistemaPrincipal .btn,
+#telaLogin .login-btn {
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#sistemaPrincipal :is(.btn-verde, .btn-azul),
+#telaLogin .login-btn {
+  background: var(--acao);
+  color: #fff;
+}
+
+#sistemaPrincipal :is(.btn-verde, .btn-azul):hover,
+#telaLogin .login-btn:hover {
+  background: var(--acao-hover);
+}
+
+#sistemaPrincipal .btn-vermelho {
+  background: var(--perigo-fundo);
+  color: var(--perigo-texto);
+}
+
+/* Login */
+#telaLogin {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgb(153 99 244 / 42%), transparent 48%),
+    linear-gradient(135deg, #211538, #38245e);
+  animation: none;
+}
+
+#telaLogin .login-card {
+  max-width: 420px;
+  padding: clamp(22px, 5vw, 36px);
+  border: 1px solid var(--borda-suave);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--texto);
+  box-shadow: 0 24px 65px rgb(16 8 32 / 30%);
+  animation: none;
+}
+
+#telaLogin .marca-simbolo {
+  display: grid;
+  margin: 0 auto 14px;
+}
+
+#telaLogin .login-card h1,
+#telaLogin .login-card label {
+  color: var(--texto);
+}
+
+#telaLogin .login-card p,
+#telaLogin .login-card input::placeholder {
+  color: var(--texto-suave);
+}
+
+#telaLogin .login-card .login-mensagem { color: var(--perigo-texto) !important; }
+#telaLogin .login-mensagem:empty { display: none; }
+
+#telaLogin .login-ajuda {
+  font-size: .8rem;
+  color: var(--texto-suave) !important;
+}
+
+/* Celular */
+@media (max-width: 760px) {
+  #btnMenuMobile { display: inline-flex; }
+  #sistemaPrincipal:not(.menu-aberto) .cabecalho { display: none; }
+
+  #sistemaPrincipal .cabecalho {
+    width: 100%;
+    min-width: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  #sistemaPrincipal .menu-principal {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  #sistemaPrincipal .menu-titulo { flex-basis: auto; }
+
+  #sistemaPrincipal .menu-btn {
+    width: 100%;
+    text-align: left;
+  }
+
+  #sistemaPrincipal main,
+  #sistemaPrincipal .barra-pagina {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 460px) {
+  #sistemaPrincipal .barra-pagina #dataHora { display: none !important; }
+  #sistemaPrincipal :is(.cadastro-topo, .titulo-com-acoes) { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sistemaPrincipal *,
+  #telaLogin * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* SohaFlux — identidade visual */
+:root {
+  --sidebar: #ffffff;
+  --sidebar-texto: #322846;
+  --sidebar-suave: #6b607c;
+  --sidebar-ativo: #eee7fb;
+  --menu-destaque: #5732aa;
+  --menu-divisor: #e7e0f0;
+}
+
+body.tema-escuro {
+  --sidebar: #211932;
+  --sidebar-texto: #eee8fa;
+  --sidebar-suave: #c8b9da;
+  --sidebar-ativo: #3c2a57;
+  --menu-destaque: #dec9ff;
+  --menu-divisor: #3d3050;
+}
+
+/* Navegação */
+#sistemaPrincipal .cabecalho {
+  background: var(--sidebar);
+  border-right: 1px solid var(--menu-divisor);
+}
+
+#sistemaPrincipal .cabecalho h1.marca-kaneko {
+  color: var(--sidebar-texto);
+  font-size: 1.32rem;
+  letter-spacing: -.04em;
+}
+
+.marca-simbolo {
+  background: linear-gradient(145deg, #764bd3, #5126aa);
+  font-size: .85rem;
+  letter-spacing: -.04em;
+}
+
+#sistemaPrincipal .menu-principal {
+  gap: 6px;
+}
+
+#sistemaPrincipal .menu-grupo {
+  flex: 0 0 auto;
+  padding-top: 7px;
+  border-top: 1px solid var(--menu-divisor);
+}
+
+#sistemaPrincipal .menu-grupo summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--sidebar-suave);
+  cursor: pointer;
+  font-size: .74rem;
+  font-weight: 750;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+#sistemaPrincipal .menu-grupo summary::-webkit-details-marker {
+  display: none;
+}
+
+#sistemaPrincipal .menu-grupo summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+#sistemaPrincipal .menu-grupo[open] summary::after {
+  transform: rotate(45deg);
+}
+
+#sistemaPrincipal .menu-grupo summary:hover,
+#sistemaPrincipal .menu-btn:hover,
+#sistemaPrincipal .menu-btn.ativo {
+  background: var(--sidebar-ativo);
+  color: var(--menu-destaque);
+}
+
+#sistemaPrincipal .menu-grupo .menu-btn {
+  margin-top: 2px;
+}
+
+#sistemaPrincipal .menu-btn.ativo {
+  border-left: 3px solid var(--menu-destaque);
+  padding-left: 9px;
+  font-weight: 750;
+}
+
+#sistemaPrincipal .menu-grupo summary:focus-visible {
+  outline: 2px solid var(--menu-destaque);
+  outline-offset: -2px;
+}
+
+#sistemaPrincipal .cabecalho-direita {
+  border-top: 1px solid var(--menu-divisor);
+  padding-top: 12px;
+}
+
+#sistemaPrincipal .btn-tema,
+#sistemaPrincipal #btnSair.btn-sair-menu {
+  border-color: var(--menu-divisor);
+}
+
+/* Dashboard */
+#telaDashboard .dashboard-header {
+  min-height: 144px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #8155cc, transparent 60%),
+    linear-gradient(120deg, #291749, #4c2b88);
+}
+
+#telaDashboard .dashboard-header h2 {
+  color: #fff;
+}
+
+#telaDashboard .dashboard-header p {
+  color: #ece2ff;
+}
+
+#sistemaPrincipal #btnAtualizarDashboard {
+  background: #f3ebff;
+  color: #432575;
+  white-space: nowrap;
+}
+
+#sistemaPrincipal #btnAtualizarDashboard:hover {
+  background: #fff;
+}
+
+#telaDashboard .dashboard-card {
+  min-height: 116px;
+  padding: 16px 18px;
+}
+
+#telaDashboard .dashboard-card strong {
+  letter-spacing: -.035em;
+}
+
+#telaDashboard .dashboard-card.destaque-verde {
+  border-color: var(--primario);
+}
+
+/* Vendas e Compras */
+#sistemaPrincipal #telaVenda .resumo-card {
+  border-top: 3px solid var(--primario);
+}
+
+#sistemaPrincipal #telaVenda #totalValor,
+#sistemaPrincipal #telaCompras #totalCompra {
+  color: var(--primario);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+#sistemaPrincipal #telaCompras fieldset {
+  padding: 16px;
+  margin-bottom: 18px;
+  background: var(--card-suave);
+  border-radius: 12px;
+}
+
+#sistemaPrincipal #telaCompras legend {
+  color: var(--primario);
+  font-size: .92rem;
+}
+
+#sistemaPrincipal #telaCompras .acoes-compra strong {
+  margin-left: auto;
+}
+
+#sistemaPrincipal .tabela-wrapper th {
+  padding: 11px 12px;
+}
+
+#sistemaPrincipal .tabela-wrapper td {
+  padding: 10px 12px;
+}
+
+@media (min-width: 1180px) {
+  #sistemaPrincipal #telaVenda .conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 34%);
+    grid-template-areas:
+      "produto produto"
+      "itens resumo"
+      "recibo resumo";
+    align-items: start;
+    gap: 18px;
+  }
+
+  #telaVenda .produto-card { grid-area: produto; }
+  #telaVenda .itens-card { grid-area: itens; }
+  #telaVenda .recibo-card { grid-area: recibo; }
+
+  #sistemaPrincipal #telaVenda .resumo-card {
+    grid-area: resumo;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #sistemaPrincipal #telaVenda .itens-card .tabela-wrapper {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  #sistemaPrincipal .menu-grupo {
+    width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  #sistemaPrincipal #telaCompras .acoes-compra strong {
+    margin-left: 0;
+  }
+}
+
+#sistemaPrincipal {
+  --altura-barra: 61px;
+  padding-top: var(--altura-barra);
+}
+
+#sistemaPrincipal .barra-pagina {
+  position: fixed;
+  top: 0;
+  left: var(--largura-menu);
+  right: 0;
+  width: auto;
+  height: var(--altura-barra);
+  min-height: 0;
+  margin-left: 0;
+  z-index: 1500;
+  box-shadow: 0 4px 12px rgba(36, 23, 64, 0.14);
+}
+
+@media (max-width: 760px) {
+  #sistemaPrincipal .barra-pagina {
+    left: 0;
+  }
+}
+
+#sistemaPrincipal .contato-ddd {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 6px;
+  align-items: end;
+}
+
+#sistemaPrincipal .contato-ddd input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#sistemaPrincipal .contato-ddd [data-ddd] {
+  text-align: center;
+  padding-inline: 3px;
+}
+
+.avisos-sistema {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+#btnAvisosSistema {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--borda-suave);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--texto-suave);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+#btnAvisosSistema.tem-aviso {
+  color: #7c4300;
+  background: #ffecb0;
+  border-color: #e4b64f;
+}
+
+.painel-avisos {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  width: min(300px, calc(100vw - 24px));
+  max-height: 50vh;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--borda-suave);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  box-shadow: 0 6px 18px rgba(36, 23, 64, 0.18);
+}
+
+.painel-avisos p { margin: 6px 0 0; }
+.painel-avisos ul, .venda-parcelas { padding-inline-start: 18px; }
+.painel-avisos ul { margin: 7px 0 0; }
+.venda-parcelas, .venda-desconto-condicao { margin: 0; font-size: .86rem; }
+
+.select-animado .select-opcao.indisponivel,
+.select-animado .select-botao:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* DDD e número ficam juntos nos quatro cadastros */
+:is(#formCliente, #formFornecedor, #formFuncionario, #formTransportador) .contato-ddd {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: end;
+  gap: 6px;
+  max-width: 100%;
+}
+
+:is(#formCliente, #formFornecedor, #formFuncionario) > .contato-ddd {
+  width: 195px !important;
+}
+
+/* Sobrescreve a largura antiga do bloco interno de Celular */
+:is(#formCliente, #formFornecedor, #formFuncionario, #formTransportador) .contato-ddd > div {
+  width: 100% !important;
+  min-width: 0;
+}
+
+:is(#formCliente, #formFornecedor, #formFuncionario, #formTransportador) .contato-ddd input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* O e-mail ocupa um bloco separado */
+:is(#formCliente, #formFornecedor, #formFuncionario) > div:has(> input[type="email"]) {
+  width: 250px !important;
+  max-width: 100%;
+}
+
+:is(#formCliente, #formFornecedor, #formFuncionario) input[type="email"] {
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  :is(#formCliente, #formFornecedor, #formFuncionario) > .contato-ddd,
+  :is(#formCliente, #formFornecedor, #formFuncionario) > div:has(> input[type="email"]) {
+    width: 100% !important;
+  }
+}

@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SohaFlux | Gestão comercial</title>
+  <link rel="stylesheet" href="style.css?v=cadastro-contatos" />
+  <link rel="stylesheet" href="tema-kaneko.css" />
+  
+</head>
+<body>
+  <section id="telaLogin" class="tela-login">
+    <div class="login-card">
+      <span class="marca-simbolo" aria-hidden="true">SF</span>
+      <h1>SohaFlux</h1>
+      <p>Entre para acessar compras, vendas e estoque.</p>
+
+      <form id="formLogin">
+        <div>
+          <label for="loginUsuario">Usuário:</label>
+          <input id="loginUsuario" type="text" placeholder="Digite o usuário" required />
+        </div>
+
+        <div>
+          <label for="loginSenha">Senha:</label>
+          <input id="loginSenha" type="password" placeholder="Digite a senha" required />
+        </div>
+
+        <button class="btn btn-azul login-btn" type="submit">Entrar</button>
+
+        <p id="loginMensagem" class="login-mensagem"></p>
+
+        <p class="login-ajuda">
+          Usuários: Admin, Gerente, Vendedor ou Estoquista | Senha: 1234
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <div id="sistemaPrincipal" class="sistema-principal oculto">
+    <div class="barra-pagina">
+      <button id="btnMenuMobile" type="button"
+              aria-controls="menuLateral" aria-expanded="false">
+        Menu
+      </button>
+
+      <strong id="tituloPagina" tabindex="-1">Dashboard</strong>
+      <span id="dataHora" class="data-hora"></span>
+      <div class="avisos-sistema">
+        <button id="btnAvisosSistema" type="button" aria-label="Avisos do sistema"
+                aria-describedby="avisosSistema" aria-expanded="false">⚠</button>
+        <div id="avisosSistema" class="painel-avisos" hidden>
+          <strong>Avisos do sistema</strong>
+          <p id="textoAvisosSistema" aria-live="polite"></p>
+          <ul id="listaAvisosSistema" hidden></ul>
+        </div>
+      </div>
+    </div>
+
+    <header class="cabecalho" id="menuLateral">
+      <div class="cabecalho-esquerda">
+        <h1 class="marca-kaneko">
+          <span class="marca-simbolo" aria-hidden="true">SF</span>
+          SohaFlux
+        </h1>
+
+        <nav class="menu-principal" aria-label="Navegação principal">
+          <button class="menu-btn ativo" type="button" data-tela="dashboard">
+            <span aria-hidden="true">📊</span> Dashboard
+          </button>
+
+          <details class="menu-grupo" open>
+            <summary>Movimentações</summary>
+            <button class="menu-btn" type="button" data-tela="venda"><span aria-hidden="true">🛒</span> Vendas</button>
+            <button class="menu-btn" type="button" data-tela="compras"><span aria-hidden="true">📥</span> Compras</button>
+            <button class="menu-btn" type="button" data-tela="historico"><span aria-hidden="true">📋</span> Histórico</button>
+          </details>
+
+          <details class="menu-grupo" open>
+            <summary>Cadastros</summary>
+            <button class="menu-btn" type="button" data-tela="clientes"><span aria-hidden="true">👤</span> Clientes</button>
+            <button class="menu-btn" type="button" data-tela="produtos"><span aria-hidden="true">📦</span> Produtos</button>
+            <button class="menu-btn" type="button" data-tela="fornecedores"><span aria-hidden="true">🏢</span> Fornecedores</button>
+            <button class="menu-btn" type="button" data-tela="transportadores"><span aria-hidden="true">🚚</span> Transportadores</button>
+            <button class="menu-btn" type="button" data-tela="veiculos"><span aria-hidden="true">🚗</span> Veículos</button>
+            <button class="menu-btn" type="button" data-tela="funcionarios"><span aria-hidden="true">👥</span> Funcionários</button>
+          </details>
+
+          <details class="menu-grupo">
+            <summary>Configurações</summary>
+            <button class="menu-btn" type="button" data-tela="categorias"><span aria-hidden="true">🗂️</span> Categorias</button>
+            <button class="menu-btn" type="button" data-tela="marcas"><span aria-hidden="true">🏷️</span> Marcas</button>
+            <button class="menu-btn" type="button" data-tela="cargos"><span aria-hidden="true">💼</span> Cargos</button>
+            <button class="menu-btn" type="button" data-tela="formasPagamento"><span aria-hidden="true">💳</span> Formas de pagamento</button>
+            <button class="menu-btn" type="button" data-tela="condicoes"><span aria-hidden="true">🗓️</span> Condições</button>
+            <button class="menu-btn" type="button" data-tela="paises"><span aria-hidden="true">🌎</span> Países</button>
+            <button class="menu-btn" type="button" data-tela="estados"><span aria-hidden="true">🗺️</span> Estados</button>
+            <button class="menu-btn" type="button" data-tela="cidades"><span aria-hidden="true">🏙️</span> Cidades</button>
+          </details>
+        </nav>
+      </div>
+
+      <div class="cabecalho-direita">
+        <button id="btnTema" class="btn-tema" type="button">
+          🌙 Tema
+        </button>
+
+        <button id="btnSair" class="btn btn-vermelho btn-sair-menu" type="button">
+          🚪 Sair
+        </button>
+
+      </div>
+    </header>
+
+    <main>
+      <!-- ========================= -->
+      <!-- DASHBOARD -->
+      <!-- ========================= -->
+      <section id="telaDashboard" class="tela ativa dashboard-page">
+        <div class="dashboard-header">
+          <div>
+            <h2>Visão geral</h2>
+            <p>Resumo geral do sistema de vendas</p>
+          </div>
+
+          <button class="btn btn-azul" type="button" id="btnAtualizarDashboard">
+            Atualizar
+          </button>
+        </div>
+
+        <div class="dashboard-cards">
+          <div class="dashboard-card">
+            <span class="dashboard-label">Total de vendas</span>
+            <strong id="dashTotalVendas">0</strong>
+            <small>Vendas finalizadas</small>
+          </div>
+
+          <div class="dashboard-card destaque-verde">
+            <span class="dashboard-label">Valor total vendido</span>
+            <strong id="dashValorVendido">R$ 0,00</strong>
+            <small>Soma de todas as vendas</small>
+          </div>
+
+          <div class="dashboard-card">
+            <span class="dashboard-label">Produtos cadastrados</span>
+            <strong id="dashProdutos">0</strong>
+            <small>Total no cadastro</small>
+          </div>
+
+          <div class="dashboard-card">
+            <span class="dashboard-label">Clientes cadastrados</span>
+            <strong id="dashClientes">0</strong>
+            <small>Total no cadastro</small>
+          </div>
+
+          <div class="dashboard-card">
+            <span class="dashboard-label">Fornecedores cadastrados</span>
+            <strong id="dashFornecedores">0</strong>
+            <small>Total no cadastro</small>
+          </div>
+
+          <div class="dashboard-card">
+            <span class="dashboard-label">Funcionários cadastrados</span>
+            <strong id="dashFuncionarios">0</strong>
+            <small>Total no cadastro</small>
+          </div>
+
+          <div class="dashboard-card destaque-alerta">
+            <span class="dashboard-label">Produtos sem estoque</span>
+            <strong id="dashSemEstoque">0</strong>
+            <small>Precisam de reposição</small>
+          </div>
+
+          <div class="dashboard-card destaque-azul">
+            <span class="dashboard-label">Ticket médio</span>
+            <strong id="dashTicketMedio">R$ 0,00</strong>
+            <small>Média por venda</small>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="card dashboard-box">
+            <h3>Últimas vendas</h3>
+
+            <div class="tabela-wrapper dashboard-tabela">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Data</th>
+                    <th>Cliente</th>
+                    <th>Funcionário</th>
+                    <th>Pagamento</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="dashUltimasVendasTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card dashboard-box">
+            <h3>Produtos mais vendidos</h3>
+
+            <div class="tabela-wrapper dashboard-tabela">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Qtd. vendida</th>
+                    <th>Total vendido</th>
+                  </tr>
+                </thead>
+                <tbody id="dashProdutosMaisVendidosTabela"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- VENDA -->
+      <!-- ========================= -->
+      <section id="telaVenda" class="tela">
+        <div class="conteudo">
+          <section class="coluna coluna-esquerda">
+            <div class="card produto-card">
+              <h2>Produto</h2>
+
+              <label for="clienteVendaSelect">Cliente:</label>
+              <select id="clienteVendaSelect"></select>
+
+              <label for="funcionarioVendaSelect">Funcionário/Vendedor:</label>
+              <select id="funcionarioVendaSelect"></select>
+
+              <label for="produtoSelect">Selecione o produto:</label>
+              <select id="produtoSelect"></select>
+
+              <div class="linha-info">
+                <span>Preço:</span>
+                <strong id="precoProduto" class="valor-verde">R$ 0,00</strong>
+              </div>
+
+              <div class="linha-info">
+                <span>Estoque:</span>
+                <strong id="estoqueProduto" class="valor-azul">0</strong>
+              </div>
+
+              <div class="adicionar-area">
+                <div>
+                  <label for="quantidadeInput">Quantidade:</label>
+                  <input id="quantidadeInput" type="number" min="1" inputmode="numeric" />
+                </div>
+
+                <button id="btnAdicionar" class="btn btn-verde" type="button">
+                  Adicionar
+                </button>
+              </div>
+            </div>
+
+            <div class="card recibo-card">
+              <h2>Recibo da Última Venda</h2>
+              <textarea id="reciboTexto" readonly>O recibo será gerado após finalizar a venda.</textarea>
+            </div>
+          </section>
+
+          <section class="card itens-card">
+            <h2>Itens da Venda</h2>
+
+            <div class="tabela-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th>Qtd</th>
+                    <th>Unidade</th>
+                    <th>Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody id="itensTabela"></tbody>
+              </table>
+            </div>
+
+            <button id="btnRemover" class="btn btn-vermelho" type="button">
+              Remover Item
+            </button>
+          </section>
+
+          <section class="card resumo-card">
+            <h2>Resumo / Pagamento</h2>
+
+            <label>Subtotal:</label>
+            <div id="subtotalValor" class="subtotal">R$ 0,00</div>
+
+            <label for="descontoInput">Desconto %:</label>
+            <input id="descontoInput" type="number" min="0" max="100" step="1" />
+
+            <p id="descontoCondicaoVenda" class="venda-desconto-condicao" hidden></p>
+
+            <label>Total a pagar:</label>
+            <div id="totalValor" class="total">R$ 0,00</div>
+
+            <label for="formaPagamentoNomeVenda">Forma Pgto:</label>
+
+            <input type="hidden" id="formaPagamentoSelect" />
+
+            <div class="campo-com-botao">
+              <input
+                id="formaPagamentoNomeVenda"
+                readonly
+                placeholder="Selecionar"
+              />
+
+              <button
+                class="btn btn-azul"
+                type="button"
+                id="btnConsultarFormaPagamentoVenda"
+              >
+                🔎
+              </button>
+            </div>
+
+            <label for="condicaoPagamentoVendaSelect">Condição de pagamento:</label>
+            <select id="condicaoPagamentoVendaSelect">
+              <option value="">Selecionar</option>
+            </select>
+            <ul id="parcelasVenda" class="venda-parcelas" aria-label="Parcelas da venda" hidden></ul>
+
+            <label for="recebidoInput">Valor recebido:</label>
+            <input id="recebidoInput" type="text" inputmode="decimal" />
+
+            <label>Troco:</label>
+            <div id="trocoValor" class="troco">R$ 0,00</div>
+
+            <button id="btnFinalizar" class="btn btn-verde btn-grande" type="button">
+              Finalizar Venda
+            </button>
+
+            <button id="btnLimpar" class="btn btn-azul btn-grande" type="button">
+              Nova Venda / Limpar
+            </button>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- CLIENTES -->
+      <!-- ========================= -->
+      <section id="telaClientes" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaClientes">
+            <div class="cadastro-topo">
+              <h2>Consulta de Clientes</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoCliente">
+                  Novo Cliente
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Cliente</th>
+                    <th>Apelido</th>
+                    <th>CPF/CNPJ</th>
+                    <th>Celular</th>
+                    <th>E-mail</th>
+                    <th>Cidade</th>
+                    <th>Pagamento</th>
+                    <th>Ativo</th>
+                    <th>Limite</th>
+                    <th>Cadastro (data e hora)</th><th>Última alteração (data e hora)</th><th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="clientesCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardCliente">
+            <div class="cadastro-topo pessoa-cabecalho"><h2>Cadastro de Clientes</h2>
+
+              <div>
+                <label for="clienteAtivoCadastro">Ativo:</label>
+                <select form="formCliente" id="clienteAtivoCadastro">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div></div>
+
+            <form id="formCliente" class="form-grid">
+              <input type="hidden" id="clienteCodigoCadastro" />
+
+              <div>
+                <label for="clienteTipoCadastro">Tipo:</label>
+                <select id="clienteTipoCadastro">
+                  <option value="">Selecione</option>
+                  <option value="Pessoa Física">Pessoa Física</option>
+                  <option value="Pessoa Jurídica">Pessoa Jurídica</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="clienteNomeCadastro">Cliente:</label>
+                <input id="clienteNomeCadastro" />
+              </div>
+
+              <div>
+                <label for="clienteApelidoCadastro">Apelido:</label>
+                <input id="clienteApelidoCadastro" />
+              </div>
+
+              <div>
+                <label for="clienteGeneroCadastro">Gênero:</label>
+                <select id="clienteGeneroCadastro">
+                  <option value="">Selecione</option>
+                  <option value="Feminino">Feminino</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Outro">Outro</option>
+                  <option value="Não informado">Não informado</option>
+                </select>
+              </div>
+
+              <div class="form-separador">Endereços</div>
+
+              <div>
+                <label for="clienteEnderecoCadastro">Endereço:</label>
+                <input id="clienteEnderecoCadastro" />
+              </div>
+
+              <div>
+                <label for="clienteNumeroCadastro">Número:</label>
+                <input id="clienteNumeroCadastro" />
+              </div>
+
+              <div>
+                <label for="clienteBairroCadastro">Bairro:</label>
+                <input id="clienteBairroCadastro" />
+              </div>
+
+              <div>
+                <label for="clienteCepCadastro">CEP:</label>
+                <input id="clienteCepCadastro" />
+              </div>
+
+              <div>
+                <label for="clienteComplementoCadastro">Complemento:</label>
+                <input id="clienteComplementoCadastro" />
+              </div>
+
+              <div class="codigo-cidade-campo"><label for="clienteCidadeCodigoExibicao">Código:</label><input id="clienteCidadeCodigoExibicao" readonly /></div>
+              <div>
+                <label for="clienteCidadeNomeCadastro">Cidade:</label>
+
+                <input type="hidden" id="clienteCidadeCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="clienteCidadeNomeCadastro" readonly placeholder="Selecionar cidade" />
+                  <button
+                    class="btn btn-azul"
+                    type="button"
+                    id="btnConsultarCidadeCliente"
+                    aria-label="Consultar cidades"
+                  >
+                    🔎
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="clienteUfCadastro">UF:</label>
+                <input id="clienteUfCadastro" readonly />
+              </div>
+
+              <div class="contato-ddd">
+                <div>
+                  <label for="clienteDddCelularCadastro">DDD:</label>
+                  <input id="clienteDddCelularCadastro" inputmode="numeric" maxlength="2" data-ddd readonly />
+                </div>
+                <div>
+                  <label for="clienteCelularCadastro">Celular:</label>
+                  <input id="clienteCelularCadastro" type="tel" inputmode="numeric" data-numero-telefone />
+                </div>
+              </div>
+
+              <div>
+                <label for="clienteEmailCadastro">E-mail:</label>
+                <input id="clienteEmailCadastro" type="email" />
+              </div>
+
+              <div class="form-separador">Documentos</div>
+
+              <div>
+                <label for="clienteDataNascimentoCadastro">Data de nascimento:</label>
+                <input id="clienteDataNascimentoCadastro" type="date" />
+              </div>
+
+              <div>
+                <label for="clienteCpfCadastro">CPF/CNPJ:</label>
+                <input id="clienteCpfCadastro" />
+              </div>
+
+              <div>
+                <label for="clienteRgCadastro">RG:</label>
+                <input id="clienteRgCadastro" />
+              </div>
+
+              <div class="quebra-linha" aria-hidden="true"></div>
+              <div>
+                <label for="clienteFormaPagamentoCadastro">Condição de pagamento:</label>
+                <select id="clienteFormaPagamentoCadastro" data-consulta="true" hidden>
+                  <option value="">Selecionar</option>
+                </select>
+                <div class="campo-com-botao"><input id="clienteCondicaoNome" readonly placeholder="Buscar condição" /><button type="button" class="btn btn-azul" id="clienteConsultarCondicao" aria-label="Consultar condições de pagamento">🔎</button></div>
+              </div>
+
+              <div>
+                <label for="clienteLimiteCreditoCadastro">Limite crédito:</label>
+                <input id="clienteLimiteCreditoCadastro" inputmode="decimal" placeholder="Ex.: 1500,00" />
+              </div>
+
+              <div class="form-separador">Datas do cadastro</div>
+              <div><label>Data e hora de cadastro:</label><input id="clienteDataCadastro" readonly /></div>
+              <div><label>Data e hora da última alteração:</label><input id="clienteDataAlteracao" readonly /></div>
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Cliente</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarCliente">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- PRODUTOS -->
+      <!-- ========================= -->
+      <section id="telaProdutos" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaProdutos">
+            <div class="cadastro-topo">
+              <h2>Consulta de Produtos</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoProduto">
+                  Novo Produto
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Produto</th>
+                    <th>Marca</th>
+                    <th>Preço</th>
+                    <th>Custo</th>
+                    <th>Estoque</th>
+                    <th>Unidade</th>
+                    <th>Categoria</th>
+                    <th>Data Cadastro</th>
+                    <th>Última Alteração</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="produtosCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardProduto">
+            <h2>Cadastro de Produtos</h2>
+
+            <form id="formProduto" class="form-grid">
+              <input type="hidden" id="produtoCodigoCadastro" />
+
+              <div>
+                <label for="produtoNomeCadastro">Produto:</label>
+                <input id="produtoNomeCadastro" />
+              </div>
+
+              <div>
+                <label for="produtoMarcaNomeCadastro">Marca:</label>
+
+                <input type="hidden" id="produtoMarcaCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="produtoMarcaNomeCadastro" readonly placeholder="Selecionar marca" />
+                  <button class="btn btn-azul" type="button" id="btnConsultarMarcaProduto">🔎</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="produtoUnidadeNomeCadastro">Unidade:</label>
+
+                <input type="hidden" id="produtoUnidadeCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="produtoUnidadeNomeCadastro" readonly placeholder="Selecionar unidade" />
+                  <button class="btn btn-azul" type="button" id="btnConsultarUnidadeProduto">🔎</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="produtoCategoriaNomeCadastro">Categoria:</label>
+
+                <input type="hidden" id="produtoCategoriaCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="produtoCategoriaNomeCadastro" readonly placeholder="Selecionar categoria" />
+                  <button class="btn btn-azul" type="button" id="btnConsultarCategoriaProduto">🔎</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="produtoPrecoCadastro">Preço Venda:</label>
+                <input id="produtoPrecoCadastro" inputmode="decimal" />
+              </div>
+
+              <div>
+                <label for="produtoCustoCadastro">Custo:</label>
+                <input
+                  id="produtoCustoCadastro"
+                  value="0,00" readonly
+                  title="Custo unitário líquido da última compra"
+                />
+              </div>
+
+              <div>
+                <label for="produtoEstoqueCadastro">Estoque:</label>
+                <input
+                  id="produtoEstoqueCadastro"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="0" readonly
+                  title="Saldo atualizado por compras e vendas"
+                />
+              </div>
+
+              <div>
+                <label for="produtoEstoqueMinimoCadastro">Estoque mínimo:</label>
+                <input
+                  id="produtoEstoqueMinimoCadastro"
+                  type="number"
+                  min="0"
+                  max="2147483647"
+                  step="1"
+                  value="0"
+                  required
+                />
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Produto</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarProduto">Cancelar</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card cadastro-consulta-card">
+            <h2>Produtos sem estoque</h2>
+
+            <p id="mensagemSemEstoque" class="mensagem-estoque">
+              Nenhum produto sem estoque no momento.
+            </p>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Unidade</th>
+                    <th>Mensagem</th>
+                  </tr>
+                </thead>
+                <tbody id="produtosSemEstoqueTabela"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- FORNECEDORES -->
+      <!-- ========================= -->
+      <section id="telaFornecedores" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaFornecedores">
+            <div class="cadastro-topo">
+              <h2>Consulta de Fornecedores</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoFornecedor">
+                  Novo Fornecedor
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Fornecedor</th>
+                    <th>Apelido</th>
+                    <th>CPF/CNPJ</th>
+                    <th>Celular</th>
+                    <th>E-mail</th>
+                    <th>Cidade</th>
+                    <th>Pagamento</th>
+                    <th>Ativo</th>
+                    <th>Limite</th>
+                    <th>Cadastro (data e hora)</th><th>Última alteração (data e hora)</th><th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="fornecedoresCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardFornecedor">
+            <div class="cadastro-topo"><h2>Cadastro de Fornecedores</h2>
+
+              <div>
+                <label for="fornecedorAtivoCadastro">Ativo:</label>
+                <select form="formFornecedor" id="fornecedorAtivoCadastro">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div></div>
+
+            <form id="formFornecedor" class="form-grid">
+              <input type="hidden" id="fornecedorCodigoCadastro" />
+
+              <div>
+                <label for="fornecedorTipoCadastro">Tipo:</label>
+                <select id="fornecedorTipoCadastro">
+                  <option value="">Selecione</option>
+                  <option value="Pessoa Física">Pessoa Física</option>
+                  <option value="Pessoa Jurídica">Pessoa Jurídica</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="fornecedorNomeCadastro">Fornecedor:</label>
+                <input id="fornecedorNomeCadastro" />
+              </div>
+
+              <div>
+                <label for="fornecedorApelidoCadastro">Apelido:</label>
+                <input id="fornecedorApelidoCadastro" />
+              </div>
+
+              <div>
+                <label for="fornecedorGeneroCadastro">Gênero:</label>
+                <select id="fornecedorGeneroCadastro">
+                  <option value="">Selecione</option>
+                  <option value="Feminino">Feminino</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Outro">Outro</option>
+                  <option value="Não informado">Não informado</option>
+                </select>
+              </div>
+
+              <div class="form-separador">Endereços</div>
+
+              <div>
+                <label for="fornecedorEnderecoCadastro">Endereço:</label>
+                <input id="fornecedorEnderecoCadastro" />
+              </div>
+
+              <div>
+                <label for="fornecedorNumeroCadastro">Número:</label>
+                <input id="fornecedorNumeroCadastro" />
+              </div>
+
+              <div>
+                <label for="fornecedorBairroCadastro">Bairro:</label>
+                <input id="fornecedorBairroCadastro" />
+              </div>
+
+              <div>
+                <label for="fornecedorCepCadastro">CEP:</label>
+                <input id="fornecedorCepCadastro" />
+              </div>
+
+              <div>
+                <label for="fornecedorComplementoCadastro">Complemento:</label>
+                <input id="fornecedorComplementoCadastro" />
+              </div>
+
+              <div class="codigo-cidade-campo"><label for="fornecedorCidadeCodigoExibicao">Código:</label><input id="fornecedorCidadeCodigoExibicao" readonly /></div>
+              <div>
+                <label for="fornecedorCidadeNomeCadastro">Cidade:</label>
+
+                <input type="hidden" id="fornecedorCidadeCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="fornecedorCidadeNomeCadastro" readonly placeholder="Selecionar cidade" />
+                  <button class="btn btn-azul" type="button" id="btnConsultarCidadeFornecedor">🔎</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="fornecedorUfCadastro">UF:</label>
+                <input id="fornecedorUfCadastro" readonly />
+              </div>
+
+              <div class="contato-ddd">
+                <div>
+                  <label for="fornecedorDddTelefoneCadastro">DDD:</label>
+                  <input id="fornecedorDddTelefoneCadastro" inputmode="numeric" maxlength="2" data-ddd readonly />
+                </div>
+                <div>
+                  <label for="fornecedorTelefoneCadastro">Telefone:</label>
+                  <input id="fornecedorTelefoneCadastro" type="tel" inputmode="numeric" data-numero-telefone />
+                </div>
+              </div>
+              <div class="contato-ddd">
+                <div>
+                  <label for="fornecedorDddCelularCadastro">DDD:</label>
+                  <input id="fornecedorDddCelularCadastro" inputmode="numeric" maxlength="2" data-ddd readonly />
+                </div>
+                <div>
+                  <label for="fornecedorCelularCadastro">Celular:</label>
+                  <input id="fornecedorCelularCadastro" type="tel" inputmode="numeric" data-numero-telefone />
+                </div>
+              </div>
+
+              <div>
+                <label for="fornecedorEmailCadastro">E-mail:</label>
+                <input id="fornecedorEmailCadastro" type="email" />
+              </div>
+
+              <div class="form-separador">Documentos</div>
+
+              <div>
+                <label for="fornecedorDataNascimentoCadastro">Data de nascimento:</label>
+                <input id="fornecedorDataNascimentoCadastro" type="date" />
+              </div>
+
+              <div>
+                <label for="fornecedorCpfCnpjCadastro">CPF/CNPJ:</label>
+                <input id="fornecedorCpfCnpjCadastro" />
+              </div>
+
+              <div>
+                <label for="fornecedorRgCadastro">RG:</label>
+                <input id="fornecedorRgCadastro" />
+              </div>
+
+              <div class="quebra-linha" aria-hidden="true"></div>
+              <div>
+                <label for="fornecedorFormaPagamentoCadastro">Condição de pagamento:</label>
+                <select id="fornecedorFormaPagamentoCadastro" data-consulta="true" hidden>
+                  <option value="">Selecionar</option>
+                </select>
+                <div class="campo-com-botao"><input id="fornecedorCondicaoNome" readonly placeholder="Buscar condição" /><button type="button" class="btn btn-azul" id="fornecedorConsultarCondicao" aria-label="Consultar condições de pagamento">🔎</button></div>
+              </div>
+
+              <div>
+                <label for="fornecedorLimiteCreditoCadastro">Limite crédito:</label>
+                <input id="fornecedorLimiteCreditoCadastro" inputmode="decimal" placeholder="Ex.: 1500,00" />
+              </div>
+
+              <div class="form-separador">Datas do cadastro</div>
+              <div><label>Data e hora de cadastro:</label><input id="fornecedorDataCadastro" readonly /></div>
+              <div><label>Data e hora da última alteração:</label><input id="fornecedorDataAlteracao" readonly /></div>
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Fornecedor</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarFornecedor">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- FUNCIONÁRIOS -->
+      <!-- ========================= -->
+      <section id="telaFuncionarios" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaFuncionarios">
+            <div class="cadastro-topo">
+              <h2>Consulta de Funcionários</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoFuncionario">
+                  Novo Funcionário
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Funcionário</th>
+                    <th>CPF</th>
+                    <th>CNH</th>
+                    <th>Cargo</th>
+                    <th>Celular</th>
+                    <th>Ativo</th>
+                    <th>Cadastro (data e hora)</th><th>Última alteração (data e hora)</th><th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="funcionariosCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardFuncionario">
+            <div class="cadastro-topo pessoa-cabecalho"><h2>Cadastro de Funcionários</h2>
+
+              <div>
+                <label for="funcionarioAtivoCadastro">Ativo:</label>
+                <select form="formFuncionario" id="funcionarioAtivoCadastro">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div></div>
+
+            <form id="formFuncionario" class="form-grid">
+              <input type="hidden" id="funcionarioCodigoCadastro" />
+
+              <div>
+                <label for="funcionarioTipoCadastro">Tipo:</label>
+                <select id="funcionarioTipoCadastro">
+                  <option value="">Selecione</option>
+                  <option value="Pessoa Física">Pessoa Física</option>
+                  <option value="Pessoa Jurídica">Pessoa Jurídica</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="funcionarioNomeCadastro">Funcionário:</label>
+                <input id="funcionarioNomeCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioApelidoCadastro">Apelido:</label>
+                <input id="funcionarioApelidoCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioGeneroCadastro">Gênero:</label>
+                <select id="funcionarioGeneroCadastro">
+                  <option value="">Selecione</option>
+                  <option value="Feminino">Feminino</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Outro">Outro</option>
+                  <option value="Não informado">Não informado</option>
+                </select>
+              </div>
+
+              <div class="form-separador">Endereços</div>
+
+              <div>
+                <label for="funcionarioEnderecoCadastro">Endereço:</label>
+                <input id="funcionarioEnderecoCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioNumeroCadastro">Número:</label>
+                <input id="funcionarioNumeroCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioBairroCadastro">Bairro:</label>
+                <input id="funcionarioBairroCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioCepCadastro">CEP:</label>
+                <input id="funcionarioCepCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioComplementoCadastro">Complemento:</label>
+                <input id="funcionarioComplementoCadastro" />
+              </div>
+
+              <div class="codigo-cidade-campo"><label for="funcionarioCidadeCodigoExibicao">Código:</label><input id="funcionarioCidadeCodigoExibicao" readonly /></div>
+              <div>
+                <label for="funcionarioCidadeNomeCadastro">Cidade:</label>
+
+                <input type="hidden" id="funcionarioCidadeCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="funcionarioCidadeNomeCadastro" readonly placeholder="Selecionar cidade" />
+                  <button class="btn btn-azul" type="button" id="btnConsultarCidadeFuncionario">🔎</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="funcionarioUfCadastro">UF:</label>
+                <input id="funcionarioUfCadastro" readonly />
+              </div>
+
+              <div class="contato-ddd">
+                <div>
+                  <label for="funcionarioDddCelularCadastro">DDD:</label>
+                  <input id="funcionarioDddCelularCadastro" inputmode="numeric" maxlength="2" data-ddd readonly />
+                </div>
+                <div>
+                  <label for="funcionarioCelularCadastro">Celular:</label>
+                  <input id="funcionarioCelularCadastro" type="tel" inputmode="numeric" data-numero-telefone />
+                </div>
+              </div>
+
+              <div>
+                <label for="funcionarioEmailCadastro">E-mail:</label>
+                <input id="funcionarioEmailCadastro" type="email" />
+              </div>
+
+              <div class="form-separador">Documentos</div>
+
+              <div>
+                <label for="funcionarioDataNascimentoCadastro">Data de nascimento:</label>
+                <input id="funcionarioDataNascimentoCadastro" type="date" />
+              </div>
+
+              <div>
+                <label for="funcionarioCpfCadastro">CPF/CNPJ:</label>
+                <input id="funcionarioCpfCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioRgCadastro">RG:</label>
+                <input id="funcionarioRgCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioCargoCadastro">Cargo:</label>
+                <select id="funcionarioCargoCadastro">
+                  <option value="">Selecionar</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="funcionarioCnhCadastro">CNH:</label>
+                <input id="funcionarioCnhCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioCarteiraTrabalhoCadastro">Carteira de Trabalho:</label>
+                <input id="funcionarioCarteiraTrabalhoCadastro" />
+              </div>
+
+              <div>
+                <label for="funcionarioSalarioCadastro">Salário:</label>
+                <input id="funcionarioSalarioCadastro" inputmode="decimal" placeholder="Ex.: 2500,00" />
+              </div>
+
+              <div class="form-separador">Datas do cadastro</div>
+              <div><label>Data e hora de cadastro:</label><input id="funcionarioDataCadastro" readonly /></div>
+              <div><label>Data e hora da última alteração:</label><input id="funcionarioDataAlteracao" readonly /></div>
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Funcionário</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarFuncionario">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- PAÍSES -->
+      <!-- ========================= -->
+      <section id="telaPaises" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaPaises">
+            <div class="cadastro-topo">
+              <h2>Consulta de Países</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoPais">
+                  Novo País
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>País</th>
+                    <th>Sigla</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="paisesCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardPais">
+            <h2>Cadastro de Países</h2>
+
+            <form id="formPais" class="form-grid">
+              <input type="hidden" id="paisCodigoCadastro" />
+
+              <div>
+                <label for="paisNomeCadastro">País:</label>
+                <input id="paisNomeCadastro" placeholder="Ex.: Brasil" />
+              </div>
+
+              <div>
+                <label for="paisSiglaCadastro">Sigla:</label>
+                <input id="paisSiglaCadastro" placeholder="Ex.: BR" maxlength="5" />
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar País</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarPais">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- ESTADOS -->
+      <!-- ========================= -->
+      <section id="telaEstados" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaEstados">
+            <div class="cadastro-topo">
+              <h2>Consulta de Estados</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoEstado">
+                  Novo Estado
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>País</th>
+                    <th>Estado</th>
+                    <th>Sigla</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="estadosCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardEstado">
+            <h2>Cadastro de Estados</h2>
+
+            <form id="formEstado" class="form-grid">
+              <input type="hidden" id="estadoCodigoCadastro" />
+
+              <div>
+                <label for="estadoPaisNomeCadastro">País:</label>
+
+                <input type="hidden" id="estadoPaisCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="estadoPaisNomeCadastro" readonly placeholder="Selecionar país" />
+                  <button class="btn btn-azul" type="button" id="btnConsultarPaisEstado">🔎</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="estadoNomeCadastro">Estado:</label>
+                <input id="estadoNomeCadastro" placeholder="Ex.: São Paulo" />
+              </div>
+
+              <div>
+                <label for="estadoSiglaCadastro">Sigla:</label>
+                <input id="estadoSiglaCadastro" placeholder="Ex.: SP" maxlength="2" />
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Estado</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarEstado">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- CIDADES -->
+      <!-- ========================= -->
+      <section id="telaCidades" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaCidades">
+            <div class="cadastro-topo">
+              <h2>Consulta de Cidades</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoCidade">
+                  Nova Cidade
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Estado</th>
+                    <th>Cidade</th>
+                    <th>DDD</th>
+                    <th>Data Cadastro</th>
+                    <th>Última Alteração</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="cidadesCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardCidade">
+            <h2>Cadastro de Cidades</h2>
+
+            <form id="formCidade" class="form-grid">
+              <input type="hidden" id="cidadeCodigoCadastro" />
+
+              <div>
+                <label for="cidadeEstadoNomeCadastro">Estado:</label>
+
+                <input type="hidden" id="cidadeEstadoCadastro" />
+
+                <div class="campo-com-botao">
+                  <input id="cidadeEstadoNomeCadastro" readonly placeholder="Selecionar estado" />
+                  <button class="btn btn-azul" type="button" id="btnConsultarEstadoCidade">🔎</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="cidadeNomeCadastro">Cidade:</label>
+                <input id="cidadeNomeCadastro" placeholder="Ex.: São Paulo" />
+              </div>
+
+              <div>
+                <label for="cidadeDddCadastro">DDD:</label>
+                <input id="cidadeDddCadastro" maxlength="5" placeholder="Ex.: 11" />
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Cidade</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarCidade">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- CARGOS -->
+      <!-- ========================= -->
+      <section id="telaCargos" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaCargos">
+            <div class="cadastro-topo">
+              <h2>Consulta de Cargos</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoCargo">
+                  Novo Cargo
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Cargo</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="cargosCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardCargo">
+            <h2>Cadastro de Cargos</h2>
+
+            <form id="formCargo" class="form-grid">
+              <input type="hidden" id="cargoCodigoCadastro" />
+
+              <div>
+                <label for="cargoNomeCadastro">Cargo:</label>
+                <input id="cargoNomeCadastro" placeholder="Ex.: Vendedor" />
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Cargo</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarCargo">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- CATEGORIAS -->
+      <!-- ========================= -->
+      <section id="telaCategorias" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaCategorias">
+            <div class="cadastro-topo">
+              <h2>Consulta de Categorias</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoCategoria">
+                  Nova Categoria
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Categoria</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="categoriasCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardCategoria">
+            <h2>Cadastro de Categorias</h2>
+
+            <form id="formCategoria" class="form-grid">
+              <input type="hidden" id="categoriaCodigoCadastro" />
+
+              <div>
+                <label for="categoriaNomeCadastro">Categoria:</label>
+                <input id="categoriaNomeCadastro" placeholder="Ex.: Papelaria" />
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Categoria</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarCategoria">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- MARCAS -->
+      <!-- ========================= -->
+      <section id="telaMarcas" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaMarcas">
+            <div class="cadastro-topo">
+              <h2>Consulta de Marcas</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoMarca">
+                  Nova Marca
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Marca</th>
+                    <th>Ativo</th>
+                    <th>Data Cadastro</th>
+                    <th>Última Alteração</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="marcasCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardMarca">
+            <h2>Cadastro de Marcas</h2>
+
+            <form id="formMarca" class="form-grid">
+              <input type="hidden" id="marcaCodigoCadastro" />
+
+              <div>
+                <label for="marcaNomeCadastro">Marca:</label>
+                <input id="marcaNomeCadastro" placeholder="Ex.: Nike" />
+              </div>
+
+              <div>
+                <label for="marcaAtivoCadastro">Ativo:</label>
+                <select id="marcaAtivoCadastro">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Marca</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarMarca">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- FORMAS DE PAGAMENTO -->
+      <!-- ========================= -->
+      <section id="telaFormasPagamento" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaFormasPagamento">
+            <div class="cadastro-topo">
+              <h2>Consulta de Formas de Pagamento</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoFormaPagamento">
+                  Nova Forma de Pagamento
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Forma de Pagamento</th>
+                    <th>Ativo</th>
+                    <th>Data Cadastro</th>
+                    <th>Última Alteração</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="formasPagamentoCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardFormaPagamento">
+            <h2>Cadastro de Formas de Pagamento</h2>
+
+            <form id="formFormaPagamento" class="form-grid">
+              <input type="hidden" id="formaPagamentoCodigoCadastro" />
+
+              <div>
+                <label for="formaPagamentoDescricaoCadastro">Forma de Pagamento:</label>
+                <input id="formaPagamentoDescricaoCadastro" placeholder="Ex.: Pix" />
+              </div>
+
+              <div>
+                <label for="formaPagamentoAtivoCadastro">Ativo:</label>
+                <select id="formaPagamentoAtivoCadastro">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">
+                  Salvar Forma
+                </button>
+
+                <button class="btn btn-azul" type="button" id="btnCancelarFormaPagamento">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- CONDIÇÕES DE PAGAMENTO -->
+      <!-- ========================= -->
+      <section id="telaCondicoes" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaCondicoes">
+            <div class="cadastro-topo">
+              <h2>Consulta de Condições de Pagamento</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoCondicao">
+                  Nova Condição
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Condição</th>
+                    <th>Parcelas</th>
+                    <th>Multa %</th>
+                    <th>Juros %</th>
+                    <th>Desconto %</th>
+                    <th>Ativo</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="condicoesPagamentoTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardCondicao">
+            <h2>Cadastro de Condições de Pagamento</h2>
+
+            <form id="formCondicaoPagamento" class="form-grid">
+              <input type="hidden" id="condicaoCodigoCadastro" />
+
+              <div>
+                <label for="condicaoDescricaoCadastro">
+                  Condição de Pagamento:
+                </label>
+
+                <input
+                  id="condicaoDescricaoCadastro"
+                  placeholder="Ex.: 30/60/90 Boleto Bancário"
+                />
+              </div>
+
+              <div>
+                <label for="condicaoMultaCadastro">
+                  Multa %:
+                </label>
+
+                <input
+                  id="condicaoMultaCadastro"
+                  inputmode="decimal"
+                  placeholder="Ex.: 2"
+                />
+              </div>
+
+              <div>
+                <label for="condicaoJurosCadastro">
+                  Juros %:
+                </label>
+
+                <input
+                  id="condicaoJurosCadastro"
+                  inputmode="decimal"
+                  placeholder="Ex.: 5"
+                />
+              </div>
+
+              <div>
+                <label for="condicaoDescontoCadastro">
+                  Desconto %:
+                </label>
+
+                <input
+                  id="condicaoDescontoCadastro"
+                  inputmode="decimal"
+                  placeholder="Ex.: 2"
+                />
+              </div>
+
+              <div>
+                <label for="condicaoAtivoCadastro">
+                  Ativo:
+                </label>
+
+                <select id="condicaoAtivoCadastro">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div>
+
+              <div class="form-separador">
+                Parcelas da Condição
+              </div>
+
+              <div>
+                <label for="condicaoParcelaNumeroCadastro">
+                  Nº Parcela:
+                </label>
+
+                <input
+                  id="condicaoParcelaNumeroCadastro"
+                  type="number"
+                  min="1"
+                  placeholder="Ex.: 1"
+                />
+              </div>
+
+              <div>
+                <label for="condicaoParcelaDiasCadastro">
+                  Dias:
+                </label>
+
+                <input
+                  id="condicaoParcelaDiasCadastro"
+                  type="number"
+                  min="0"
+                  placeholder="Ex.: 30"
+                />
+              </div>
+
+              <div>
+                <label for="condicaoParcelaPercentualCadastro">
+                  Percentual %:
+                </label>
+
+                <input
+                  id="condicaoParcelaPercentualCadastro"
+                  inputmode="decimal"
+                  placeholder="Ex.: 33,33"
+                />
+              </div>
+
+              <div>
+                <label for="condicaoParcelaFormaNomeCadastro">
+                  Forma Pgto:
+                </label>
+
+                <input type="hidden" id="condicaoParcelaFormaCadastro" />
+
+                <div class="campo-com-botao">
+                  <input
+                    id="condicaoParcelaFormaNomeCadastro"
+                    readonly
+                    placeholder="Selecionar forma"
+                  />
+
+                  <button
+                    class="btn btn-azul"
+                    type="button"
+                    id="btnConsultarFormaPagamentoCondicao"
+                  >
+                    🔎
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label>&nbsp;</label>
+
+                <button
+                  class="btn btn-azul"
+                  type="button"
+                  id="btnAdicionarParcelaCondicao"
+                >
+                  Adicionar Parcela
+                </button>
+              </div>
+
+              <div class="form-separador">
+                Tabela de Parcelas
+              </div>
+
+              <div class="tabela-wrapper tabela-cadastro tabela-parcelas-condicao">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nº</th>
+                      <th>Dias</th>
+                      <th>Percentual</th>
+                      <th>Forma Pgto</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="condicaoParcelasTabela"></tbody>
+                </table>
+              </div>
+
+              <div>
+                <label for="condicaoTotalPercentualCadastro">
+                  Total %:
+                </label>
+
+                <input
+                  id="condicaoTotalPercentualCadastro"
+                  readonly
+                  value="0%"
+                />
+              </div>
+
+              <input
+                type="hidden"
+                id="condicaoParcelasCadastro"
+                value="1"
+              />
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">
+                  Salvar Condição
+                </button>
+
+                <button class="btn btn-azul" type="button" id="btnCancelarCondicao">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- FORMULÁRIOS OCULTOS AUXILIARES -->
+      <!-- UNIDADE / PARCELA -->
+      <!-- ========================= -->
+      <section class="card cadastro-form-card oculto" id="formCardUnidade">
+        <h2>Cadastro de Unidades</h2>
+
+        <form id="formUnidade" class="form-grid">
+          <input type="hidden" id="unidadeCodigoCadastro" />
+
+          <div>
+            <label for="unidadeSiglaCadastro">Unidade:</label>
+            <input id="unidadeSiglaCadastro" maxlength="10" placeholder="Ex.: UN" />
+          </div>
+
+          <div>
+            <label for="unidadeDescricaoCadastro">Descrição:</label>
+            <input id="unidadeDescricaoCadastro" placeholder="Ex.: Unidade" />
+          </div>
+
+          <div>
+            <label for="unidadeAtivoCadastro">Ativo:</label>
+            <select id="unidadeAtivoCadastro">
+              <option value="true">Ativo</option>
+              <option value="false">Inativo</option>
+            </select>
+          </div>
+
+          <div class="acoes-form">
+            <button class="btn btn-verde" type="submit">Salvar Unidade</button>
+            <button class="btn btn-azul" type="button" id="btnCancelarUnidade">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card cadastro-form-card oculto" id="formCardParcela">
+        <h2>Cadastro de Parcelas</h2>
+
+        <form id="formParcela" class="form-grid">
+          <input type="hidden" id="parcelaCodigoCadastro" />
+
+          <div>
+            <label for="parcelaDescricaoCadastro">Descrição:</label>
+            <input id="parcelaDescricaoCadastro" placeholder="Ex.: 3 parcelas" />
+          </div>
+
+          <div>
+            <label for="parcelaQuantidadeCadastro">Quantidade:</label>
+            <input id="parcelaQuantidadeCadastro" type="number" min="1" placeholder="Ex.: 3" />
+          </div>
+
+          <div>
+            <label for="parcelaAtivoCadastro">Ativo:</label>
+            <select id="parcelaAtivoCadastro">
+              <option value="true">Ativo</option>
+              <option value="false">Inativo</option>
+            </select>
+          </div>
+
+          <div class="acoes-form">
+            <button class="btn btn-verde" type="submit">Salvar Parcela</button>
+            <button class="btn btn-azul" type="button" id="btnCancelarParcela">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ========================= -->
+      <!-- HISTÓRICO -->
+      <!-- ========================= -->
+      <section id="telaHistorico" class="tela">
+        <section class="card historico-card">
+          <div class="titulo-com-acoes">
+            <h2>Histórico de Vendas</h2>
+            <button id="btnLimparHistorico" class="btn btn-vermelho" type="button">
+              Limpar Histórico
+            </button>
+          </div>
+
+          <div class="tabela-wrapper tabela-historico">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nº</th>
+                  <th>Data</th>
+                  <th>Cliente</th>
+                  <th>Funcionário</th>
+                  <th>Pagamento</th>
+                  <th>Total</th>
+                  <th>Itens</th>
+                </tr>
+              </thead>
+              <tbody id="historicoTabela"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <section id="telaCompras" class="tela">
+        <section class="card painel-compras">
+          <h2>Compras</h2>
+          <form id="formCompra">
+            <fieldset class="grade-compra">
+              <legend>Identificação da nota</legend>
+              <label>Número da nota <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="numeroNfe" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" required />
+              </label>
+              <label>Série <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="serie" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required />
+              </label>
+              <label>Modelo fiscal <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <select name="modelo" data-consulta="true" required>
+                  <option value="55">55 — NF-e</option>
+                  <option value="65">65 — NFC-e</option>
+                </select>
+              </label>
+              <label>Fornecedor <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <select name="idFornecedor" data-consulta="true" required></select>
+              </label>
+              <label class="linha-compra">Chave de acesso <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="chaveNfe" maxlength="60" required />
+              </label>
+              <div class="linha-compra acoes-compra">
+                <button type="button" id="btnVerificarNfe" class="btn btn-azul">Verificar chave</button>
+                <output id="resultadoVerificacaoNfe" aria-live="polite"></output>
+              </div>
+            </fieldset>
+
+            <fieldset class="grade-compra">
+              <legend>Datas da movimentação</legend>
+              <label>Data de emissão <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="dataEmissao" type="date" required />
+              </label>
+
+              <label>Entrada da mercadoria <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="dataEntrada" type="date" required />
+              </label>
+
+              <label>Hora de entrada <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="horaEntrada" type="time" required />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Produtos da compra</legend>
+              <div class="tabela-wrapper">
+                <table class="tabela-itens-compra">
+                  <thead>
+                    <tr>
+                      <th>Produto <span class="campo-obrigatorio" aria-hidden="true">*</span></th>
+                      <th>Qtd. <span class="campo-obrigatorio" aria-hidden="true">*</span></th>
+                      <th>Valor unitário <span class="campo-obrigatorio" aria-hidden="true">*</span></th>
+                      <th>Desconto (R$) <span class="campo-obrigatorio" aria-hidden="true">*</span></th>
+                      <th>Total do item</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="itensCompra"></tbody>
+                </table>
+              </div>
+              <div class="acoes-compra">
+                <button type="button" id="btnAdicionarProdutoCompra" class="btn btn-azul">Adicionar produto</button>
+                <strong>Total da compra <output id="totalCompra"></output></strong>
+              </div>
+            </fieldset>
+
+            <fieldset class="grade-compra">
+              <legend>Pagamento</legend>
+              <label>Condição de pagamento <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <select name="idCondicao" data-consulta="true" required></select>
+              </label>
+              <label>Forma(s) de pagamento
+                <input id="formaCompra" readonly />
+              </label>
+            </fieldset>
+
+            <fieldset class="grade-compra">
+              <legend>Transporte</legend>
+              <label>Frete por conta <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <select name="frete" data-consulta="true" required>
+                  <option value="0">0 — Remetente (CIF)</option>
+                  <option value="1">1 — Destinatário (FOB)</option>
+                  <option value="2">2 — Terceiros</option>
+                  <option value="3">3 — Transporte próprio do remetente</option>
+                  <option value="4">4 — Transporte próprio do destinatário</option>
+                  <option value="9" selected>9 — Sem transporte</option>
+                </select>
+              </label>
+              <label>Transportador
+                <select name="idTransportador" data-consulta="true"></select>
+              </label>
+              <label>Veículo / placa
+                <select name="idVeiculo" data-consulta="true"></select>
+              </label>
+            </fieldset>
+
+            <button class="btn btn-verde" type="submit">Salvar compra</button>
+          </form>
+        </section>
+      </section>
+
+      <template id="modeloItemCompra">
+        <tr>
+          <td><select class="produto-compra" aria-label="Produto" required></select></td>
+          <td><input class="quantidade-compra" aria-label="Quantidade" type="number" min="1" max="2147483647" step="1" value="1" required /></td>
+          <td><input class="unitario-compra" aria-label="Valor unitário" type="number" min="0" max="99999999.99" step="0.01" required /></td>
+          <td><input class="desconto-compra" aria-label="Desconto em reais" type="number" min="0" max="99999999.99" step="0.01" value="0" required /></td>
+          <td><output class="total-item-compra"></output></td>
+          <td><button class="btn btn-vermelho remover-item-compra" type="button">Remover</button></td>
+        </tr>
+      </template>
+
+      <section id="telaTransportadores" class="tela">
+        <section class="card painel-compras">
+          <h2>Transportadores</h2>
+          <form id="formTransportador">
+            <input type="hidden" id="transportadorCodigoEdicao" />
+            <fieldset class="grade-compra">
+              <legend id="tituloFormTransportador">Novo transportador</legend>
+              <label>Nome / razão social <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="nome" maxlength="100" data-caixa-alta required />
+              </label>
+              <label>CPF / CNPJ
+                <input id="transportadorDocumentoCadastro" name="documento"
+                      type="text" inputmode="numeric" maxlength="18"
+                      pattern="(?:[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}|[0-9]{2}\.[0-9]{3}\.[0-9]{3}\/[0-9]{4}-[0-9]{2})"
+                      title="Informe um CPF com 11 dígitos ou um CNPJ com 14 dígitos." />
+              </label>
+
+              <label for="transportadorCidadeCadastro">Cidade
+                <select id="transportadorCidadeCadastro" name="idCidade"></select>
+              </label>
+              <div class="contato-ddd">
+                <div>
+                  <label for="transportadorDddTelefoneCadastro">DDD:</label>
+                  <input id="transportadorDddTelefoneCadastro" inputmode="numeric"
+                         maxlength="2" pattern="[0-9]{2}" data-ddd readonly />
+                </div>
+                <div>
+                  <label for="transportadorTelefoneCadastro">Telefone:</label>
+                  <input id="transportadorTelefoneCadastro" name="telefone" type="tel"
+                         inputmode="numeric" pattern="[0-9]{4,5}-[0-9]{4}" data-numero-telefone />
+                </div>
+              </div>
+            </fieldset>
+            <div class="acoes-compra">
+              <button class="btn btn-verde" type="submit" id="btnSalvarTransportador">
+                Salvar transportador
+              </button>
+              <button class="btn btn-azul" type="button" id="btnCancelarTransportador" hidden>
+                Cancelar
+              </button>
+            </div>
+          </form>
+
+          <div class="tabela-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Nome</th>
+                  <th>CPF / CNPJ</th>
+                  <th>Telefone</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>              
+              <tbody id="listaTransportadores"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <section id="telaVeiculos" class="tela">
+        <section class="card painel-compras">
+          <h2>Veículos</h2>
+
+          <form id="formVeiculo">
+            <input type="hidden" id="veiculoCodigoEdicao" />
+
+            <fieldset class="grade-compra">
+              <legend id="tituloFormVeiculo">Novo veículo</legend>
+
+              <label>Placa <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                <input name="placa" maxlength="8" placeholder="ABC1D23"
+                      autocapitalize="characters" spellcheck="false" data-caixa-alta required />
+              </label>
+
+              <label>Descrição
+                <input name="descricao" maxlength="80" placeholder="Ex.: Furgão branco" data-caixa-alta />
+              </label>
+            </fieldset>
+
+            <div class="acoes-compra">
+              <button type="submit" class="btn btn-verde" id="btnSalvarVeiculo">
+                Salvar veículo
+              </button>
+              <button type="button" class="btn btn-azul" id="btnCancelarVeiculo" hidden>
+                Cancelar
+              </button>
+            </div>
+          </form>
+
+          <div class="tabela-wrapper">
+            <table>
+              <thead>
+                <tr><th>Código</th><th>Placa</th><th>Descrição</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="listaVeiculos"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================= -->
+  <!-- MODAL DE PERMISSÃO -->
+  <!-- ========================= -->
+  <div
+    id="modalPermissao"
+    class="modal-permissao"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalPermissaoTitulo"
+  >
+    <div class="modal-permissao-fundo"></div>
+
+    <div class="modal-permissao-card">
+      <div class="modal-permissao-icone">🔒</div>
+      <h2 id="modalPermissaoTitulo">Acesso bloqueado</h2>
+      <p id="modalPermissaoTexto">Você não tem permissão para acessar esta área.</p>
+      <button id="btnFecharPermissao" class="btn btn-azul" type="button">
+        Entendi
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- TOAST -->
+  <!-- ========================= -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- ========================= -->
+  <!-- MODAL DE CONSULTA -->
+  <!-- ========================= -->
+  <div id="modalConsultaSelecao" class="modal-consulta-selecao">
+    <div class="modal-consulta-fundo"></div>
+
+    <div class="modal-consulta-card">
+      <div class="modal-consulta-topo">
+        <h2 id="modalConsultaTitulo">Consulta</h2>
+
+        <button class="btn btn-vermelho" type="button" id="btnFecharConsultaSelecao">
+          Fechar
+        </button>
+      </div>
+
+      <div class="modal-consulta-filtro">
+        <input id="modalConsultaFiltro" placeholder="Pesquisar..." />
+      </div>
+
+      <div class="modal-consulta-tabela">
+        <table>
+          <thead id="modalConsultaHead"></thead>
+          <tbody id="modalConsultaBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="calculo-venda.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

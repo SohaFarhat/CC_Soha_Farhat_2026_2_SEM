@@ -1,0 +1,39 @@
+SOHAFLUX — ATUALIZAÇÃO DE COMPRAS, CADASTROS E VENDAS
+
+ATUALIZAR A INSTALAÇÃO ATUAL
+
+1. Pare o backend.
+2. Copie index.html, script.js, calculo-venda.js, tema-kaneko.css e
+   backend/server.js deste ZIP para os mesmos locais da sua pasta atual.
+   O arquivo calculo-venda.js fica ao lado de index.html.
+3. Mantenha o seu backend/.env e o seu banco MySQL. Para atualizar
+   a instalação atual, basta a API iniciar e criar as colunas que faltam
+   para os percentuais das condições e a cidade do transportador.
+   A conta do MySQL usada na primeira inicialização precisa ter permissão
+   para alterar essas tabelas se as colunas ainda não existirem.
+4. Inicie o backend com npm start na pasta backend e atualize o navegador
+   com Ctrl+F5. Continue abrindo o frontend como antes.
+
+Em uma instalação nova, configure backend/.env a partir de backend/.env.example.
+As tabelas de Compras, Transportadores e Veículos ficam no script
+schema_mysql_migracao_sem_apagar.sql e precisam existir antes de usar essas abas.
+
+REGRAS
+
+- Produtos novos começam com custo e saldo zerados. Uma nova compra soma
+  suas quantidades ao estoque. O custo passa a ser o valor líquido por unidade
+  da última compra registrada, descontados os abatimentos dos itens. Se um
+  produto aparece em várias linhas da nota, o custo usa o total líquido
+  dessas linhas dividido pela quantidade total do produto.
+- Os saldos e custos existentes são preservados na atualização. Compras
+  anteriores não são reaplicadas, pois parte do estoque pode já ter sido
+  lançada manualmente. As novas vendas continuam baixando o saldo.
+- O DDD vem da cidade selecionada e pode ser ajustado antes de salvar.
+  Telefones e celulares são exibidos com hífen. O transportador pode ter
+  uma cidade vinculada.
+- Os códigos exibidos nas quatro consultas solicitadas são sequenciais.
+  As chaves do banco usadas para seleção e edição são preservadas.
+- Em Vendas, o desconto da condição incide sobre o valor após o desconto
+  manual. As parcelas exibem a divisão do total em centavos. Multa e juros
+  da condição ficam cadastrados como percentuais de atraso e não entram
+  no valor inicial da venda.

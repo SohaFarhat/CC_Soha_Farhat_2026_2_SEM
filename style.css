@@ -1,0 +1,3362 @@
+/* =========================
+   1. VARIÁVEIS / PALETA
+   ========================= */
+
+:root {
+  --fundo: #f5f7fb;
+  --card: #ffffff;
+  --card-suave: #f8fafc;
+
+  --texto: #0f172a;
+  --texto-suave: #64748b;
+  --texto-invertido: #ffffff;
+
+  --primario: #4f46e5;
+  --primario-escuro: #312e81;
+  --primario-claro: #e0e7ff;
+
+  --secundario: #7c3aed;
+  --azul: #2563eb;
+  --azul-escuro: #1e293b;
+
+  --verde: #16a34a;
+  --verde-escuro: #15803d;
+
+  --vermelho: #dc2626;
+  --vermelho-escuro: #991b1b;
+
+  --amarelo: #f59e0b;
+  --amarelo-escuro: #d97706;
+
+  --borda: #cbd5e1;
+  --borda-suave: #e2e8f0;
+
+  --sombra-card: 0 14px 32px rgba(15, 23, 42, 0.10);
+  --sombra-forte: 0 22px 55px rgba(15, 23, 42, 0.18);
+
+  --raio-pequeno: 8px;
+  --raio-medio: 14px;
+  --raio-grande: 20px;
+
+  --transicao: 0.25s ease;
+}
+
+/* Compatibilidade com variáveis antigas */
+:root {
+  --azul-escuro: var(--primario-escuro);
+  --azul-medio: var(--primario);
+  --fundo-claro: var(--fundo);
+  --branco: var(--card);
+  --cinza-borda: var(--borda);
+  --cinza-texto: var(--texto-suave);
+  --roxo: var(--secundario);
+  --dourado: #facc15;
+  --laranja: var(--amarelo);
+}
+
+/* =========================
+   2. TEMA ESCURO
+   ========================= */
+
+body.tema-escuro {
+  --fundo: #0f172a;
+  --card: #1e293b;
+  --card-suave: #111827;
+
+  --texto: #f8fafc;
+  --texto-suave: #cbd5e1;
+  --texto-invertido: #0f172a;
+
+  --primario: #818cf8;
+  --primario-escuro: #f8fafc;
+  --primario-claro: #312e81;
+
+  --secundario: #a78bfa;
+  --azul: #60a5fa;
+  --azul-escuro: #f8fafc;
+
+  --borda: #475569;
+  --borda-suave: #334155;
+
+  --sombra-card: 0 14px 34px rgba(0, 0, 0, 0.36);
+  --sombra-forte: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================
+   3. RESET / BASE
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(79, 70, 229, 0.08), transparent 28%),
+    var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+main {
+  width: 100%;
+}
+
+/* =========================
+   4. CABEÇALHO / MENU
+   ========================= */
+
+.cabecalho {
+  min-height: 82px;
+  padding: 14px 22px;
+  background:
+    linear-gradient(135deg, #312e81, #4f46e5, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 10px 30px rgba(49, 46, 129, 0.25);
+}
+
+.cabecalho h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.cabecalho-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cabecalho-direita {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 300px;
+}
+
+.menu-principal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu-btn,
+.btn-tema {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--raio-pequeno);
+  padding: 8px 13px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 800;
+  transition:
+    background var(--transicao),
+    color var(--transicao),
+    transform var(--transicao),
+    box-shadow var(--transicao);
+}
+
+.menu-btn:hover,
+.menu-btn.ativo,
+.btn-tema:hover {
+  background: #ffffff;
+  color: #312e81;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+.data-hora,
+#dataHora {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 170px;
+  min-height: 38px;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body:not(.tema-escuro) .data-hora {
+  color: #ffffff;
+}
+
+body:not(.tema-escuro) .data-hora,
+body:not(.tema-escuro) #dataHora {
+  color: #ffffff !important;
+}
+
+body.tema-escuro .data-hora,
+body.tema-escuro #dataHora {
+  color: #ffffff !important;
+}
+
+/* =========================
+   5. TELAS
+   ========================= */
+
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+  animation: entradaTela 0.35s ease both;
+}
+
+@keyframes entradaTela {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   6. LAYOUT DA TELA DE VENDA
+   ========================= */
+
+.conteudo {
+  width: 100%;
+  min-height: calc(100vh - 82px);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 32fr 43fr 25fr;
+  gap: 18px;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#telaVenda {
+  gap: 18px;
+}
+
+#telaVenda .card {
+  border-radius: var(--raio-grande);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.98));
+  box-shadow:
+    var(--sombra-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition:
+    box-shadow var(--transicao),
+    border-color var(--transicao);
+}
+
+#telaVenda .card:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow:
+    0 18px 44px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.produto-card {
+  min-height: 230px;
+}
+
+.recibo-card {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.itens-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resumo-card {
+  min-width: 245px;
+}
+
+/* =========================
+   7. CARDS / TÍTULOS
+   ========================= */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-medio);
+  padding: 18px;
+  box-shadow: var(--sombra-card);
+}
+
+.card h2,
+.card h3 {
+  margin: 0 0 16px;
+  color: var(--texto);
+  font-size: 1.12rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.card h2::before,
+.card h3::before {
+  content: "";
+  width: 6px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--secundario), var(--azul));
+  display: inline-block;
+}
+
+/* =========================
+   8. FORMULÁRIOS / CAMPOS
+   ========================= */
+
+label {
+  display: block;
+  margin: 12px 0 7px;
+  color: var(--texto);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+input,
+select,
+textarea,
+.select-botao {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: #ffffff;
+  color: #0f172a;
+  transition:
+    border-color var(--transicao),
+    box-shadow var(--transicao),
+    background-color var(--transicao);
+}
+
+input:hover,
+select:hover,
+textarea:hover,
+.select-botao:hover {
+  border-color: var(--primario);
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.13);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.select-botao:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+body.tema-escuro input,
+body.tema-escuro select,
+body.tema-escuro textarea,
+body.tema-escuro .select-botao {
+  background: #111827;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.tema-escuro input::placeholder,
+body.tema-escuro textarea::placeholder {
+  color: #94a3b8;
+}
+
+#quantidadeInput {
+  text-align: center;
+}
+
+#descontoInput,
+#recebidoInput {
+  max-width: 220px;
+  text-align: center;
+}
+
+/* =========================
+   9. SELECT ANIMADO PERSONALIZADO
+   ========================= */
+
+.select-animado {
+  position: relative;
+  width: 100%;
+}
+
+.select-animado select {
+  display: none;
+}
+
+.select-botao {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.select-botao::after {
+  content: "▼";
+  font-size: 12px;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.select-animado.aberto .select-botao::after {
+  transform: rotate(180deg);
+}
+
+.select-opcoes {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 999;
+
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-8px);
+
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  box-shadow: var(--sombra-forte);
+
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.35s ease;
+}
+
+.select-animado.aberto .select-opcoes {
+  max-height: 260px;
+  opacity: 1;
+  overflow-y: auto;
+  transform: translateY(0);
+}
+
+.select-opcao {
+  padding: 10px 14px;
+  cursor: pointer;
+  color: #0f172a;
+  background: #ffffff;
+  transition:
+    background-color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.select-opcao:hover {
+  background: var(--primario-claro);
+  padding-left: 18px;
+}
+
+.select-opcao.selecionada {
+  background: var(--primario);
+  color: #ffffff;
+}
+
+body.tema-escuro .select-opcoes,
+body.tema-escuro .select-opcao {
+  background: #111827;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.tema-escuro .select-opcao:hover {
+  background: #334155;
+}
+
+body.tema-escuro .select-opcao.selecionada {
+  background: var(--primario);
+  color: #ffffff;
+}
+
+/* =========================
+   10. ÁREA DE PRODUTO / RESUMO
+   ========================= */
+
+.linha-info {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  margin-top: 14px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(37, 99, 235, 0.06));
+  border: 1px solid rgba(79, 70, 229, 0.14);
+}
+
+.valor-verde,
+.valor-azul,
+#precoProduto,
+#estoqueProduto,
+#subtotalValor,
+#totalValor,
+#trocoValor {
+  font-weight: 900;
+}
+
+.valor-verde,
+#precoProduto {
+  color: var(--verde);
+}
+
+.valor-azul,
+#estoqueProduto {
+  color: var(--azul);
+}
+
+.adicionar-area {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 110px;
+  align-items: end;
+  gap: 12px;
+}
+
+.adicionar-area label {
+  margin-top: 0;
+}
+
+.subtotal {
+  margin-bottom: 28px;
+  color: var(--primario);
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+.total {
+  margin: 10px 0 22px;
+  color: var(--verde);
+  font-size: 2.55rem;
+  font-weight: 950;
+  line-height: 1.1;
+}
+
+.troco {
+  margin: 8px 0 28px;
+  color: var(--azul);
+  font-size: 1.9rem;
+  font-weight: 950;
+}
+
+/* =========================
+   11. RECIBO / SQL
+   ========================= */
+
+#reciboTexto,
+#sqlPreview {
+  flex: 1;
+  resize: none;
+  min-height: 240px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.42;
+}
+
+#reciboTexto {
+  border-radius: 14px;
+  border: 1px solid #334155;
+  background:
+    linear-gradient(180deg, #0f172a, #1e293b);
+  color: #e5e7eb;
+  padding: 14px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.28);
+}
+
+#sqlPreview {
+  min-height: 620px;
+  background: var(--card-suave);
+  color: var(--texto);
+}
+
+/* =========================
+   12. BOTÕES
+   ========================= */
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  padding: 9px 14px;
+  min-height: 38px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-verde {
+  background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+  box-shadow: 0 10px 20px rgba(22, 163, 74, 0.24);
+}
+
+.btn-vermelho {
+  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+  box-shadow: 0 10px 20px rgba(220, 38, 38, 0.20);
+}
+
+.btn-azul {
+  background: linear-gradient(135deg, var(--azul), var(--primario));
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.24);
+}
+
+.btn-pequeno {
+  padding: 6px 9px;
+  min-height: 30px;
+  font-size: 0.88rem;
+  margin-right: 4px;
+}
+
+.btn-grande {
+  width: 220px;
+  display: block;
+  margin-top: 13px;
+}
+
+#btnAdicionar {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+}
+
+#btnFinalizar {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+#btnRemover {
+  width: 130px;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+}
+
+#btnLimpar {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #111827;
+}
+
+#btnSair {
+  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(220, 38, 38, 0.20);
+}
+
+/* =========================
+   13. TABELAS
+   ========================= */
+
+.tabela-wrapper {
+  flex: 1;
+  min-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--borda-suave);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.tabela-cadastro {
+  width: 100%;
+  min-height: 260px;
+  margin-top: 16px;
+}
+
+.tabela-historico {
+  min-height: 520px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--borda-suave);
+  text-align: left;
+  vertical-align: top;
+  color: var(--texto);
+}
+
+th {
+  height: 38px;
+  color: #ffffff;
+  font-weight: 900;
+  background: linear-gradient(135deg, #1e293b, #334155);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tbody tr {
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Hover das tabelas de cadastro: degradê fixo, sem mover */
+.tabela-cadastro tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.42) 0%,
+    rgba(147, 51, 234, 0.24) 42%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  box-shadow: inset 4px 0 0 rgba(124, 58, 237, 0.95);
+}
+
+body:not(.tema-escuro) .tabela-cadastro tbody tr:hover td {
+  color: #020617;
+  font-weight: inherit;
+  text-shadow: none;
+}
+
+body.tema-escuro .tabela-cadastro tbody tr:hover td {
+  color: #ffffff;
+  font-weight: inherit;
+  text-shadow: none;
+}
+
+/* Hover da tabela de venda */
+#telaVenda tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.14),
+    rgba(255, 255, 255, 0.04)
+  );
+}
+
+#telaVenda tbody tr.selecionado {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 197, 94, 0.22),
+    rgba(255, 255, 255, 0.06)
+  );
+  box-shadow: inset 4px 0 0 #16a34a;
+}
+
+/* =========================
+   14. ABA CADASTROS / HISTÓRICO / SQL
+   ========================= */
+
+.cadastros-grid {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.cadastro-card,
+.historico-card,
+.sql-card {
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 10px 14px;
+  align-items: end;
+}
+
+.campo-largo {
+  grid-column: span 2;
+}
+
+.acoes-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.titulo-com-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.titulo-com-acoes h2 {
+  margin-bottom: 0;
+}
+
+.historico-card,
+.sql-card {
+  margin: 18px;
+}
+
+/* =========================
+   15. PRODUTOS SEM ESTOQUE
+   ========================= */
+
+.mensagem-estoque {
+  margin: 8px 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.mensagem-ok {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #16a34a;
+}
+
+.mensagem-alerta {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+body.tema-escuro .mensagem-ok {
+  background: rgba(22, 163, 74, 0.18);
+  color: #bbf7d0;
+  border-color: #22c55e;
+}
+
+body.tema-escuro .mensagem-alerta {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+  border-color: #f59e0b;
+}
+
+/* =========================
+   16. ACCORDION / BARRAS QUE DESCEM
+   ========================= */
+
+.accordion-card {
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--texto);
+  font-size: 22px;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  padding: 8px 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-seta {
+  transition: transform 0.3s ease;
+  font-size: 18px;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.45s ease,
+    opacity 0.35s ease;
+  opacity: 0;
+}
+
+.accordion-card.aberto .accordion-content {
+  max-height: 2400px;
+  opacity: 1;
+}
+
+.accordion-card.aberto .accordion-seta {
+  transform: rotate(180deg);
+}
+
+/* =========================
+   17. TOAST / MENSAGENS
+   ========================= */
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3000;
+
+  max-width: 390px;
+  padding: 14px 16px;
+  border-radius: 10px;
+
+  background: #1f2937;
+  color: #ffffff;
+  border: 1px solid #374151;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.26);
+
+  font-weight: 800;
+
+  transform: translateY(140%);
+  opacity: 0;
+  transition: 0.25s ease;
+}
+
+.toast.mostrar {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.sucesso {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #16a34a;
+}
+
+.toast.aviso {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+.toast.erro {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #dc2626;
+}
+
+body.tema-escuro .toast {
+  background: #1f2937;
+  color: #ffffff;
+  border-color: #475569;
+}
+
+body.tema-escuro .toast.sucesso {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #4ade80;
+}
+
+body.tema-escuro .toast.aviso {
+  background: #f59e0b;
+  color: #111827;
+  border-color: #fbbf24;
+}
+
+body.tema-escuro .toast.erro {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #f87171;
+}
+
+/* =========================
+   18. TELA DE LOGIN
+   ========================= */
+
+.tela-login {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.35), transparent 28%),
+    radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.35), transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.22), transparent 32%),
+    linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+
+  background-size: 160% 160%;
+  animation: loginFundoAnimado 10s ease-in-out infinite alternate;
+}
+
+@keyframes loginFundoAnimado {
+  from {
+    background-position: left top;
+  }
+
+  to {
+    background-position: right bottom;
+  }
+}
+
+.login-bg-bolha {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  filter: blur(1px);
+  animation: bolhaFlutuando 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.bolha-1 {
+  width: 190px;
+  height: 190px;
+  top: 12%;
+  left: 10%;
+}
+
+.bolha-2 {
+  width: 260px;
+  height: 260px;
+  right: 8%;
+  bottom: 10%;
+  animation-delay: 1.4s;
+}
+
+.bolha-3 {
+  width: 120px;
+  height: 120px;
+  right: 25%;
+  top: 18%;
+  animation-delay: 2.2s;
+}
+
+@keyframes bolhaFlutuando {
+  from {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+
+  to {
+    transform: translateY(-22px) translateX(16px) scale(1.06);
+  }
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 410px;
+  padding: 34px;
+
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  color: #ffffff;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  animation: loginCardEntrada 0.75s ease both;
+}
+
+@keyframes loginCardEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-icone {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  font-size: 32px;
+
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+  animation: iconePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes iconePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.login-card p {
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+.login-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.login-card label {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.login-card input {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.login-card input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.login-card input:focus {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 45px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.32);
+}
+
+.login-mensagem {
+  min-height: 20px;
+  margin: 0;
+  font-weight: 900;
+  color: #fecaca !important;
+  text-align: center;
+}
+
+/* =========================
+   19. TEMA ESCURO - AJUSTES FINAIS
+   ========================= */
+
+body.tema-escuro .cabecalho {
+  background: linear-gradient(135deg, #020617, #111827, #1e1b4b);
+}
+
+body.tema-escuro .card,
+body.tema-escuro #telaVenda .card {
+  background:
+    linear-gradient(180deg, rgba(30, 41, 59, 0.97), rgba(15, 23, 42, 0.97));
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+body.tema-escuro table {
+  background: #1e293b;
+}
+
+body.tema-escuro th {
+  background: linear-gradient(135deg, #020617, #111827);
+  color: #ffffff;
+}
+
+body.tema-escuro td {
+  color: #f8fafc;
+  border-bottom-color: #334155;
+}
+
+body.tema-escuro #sqlPreview {
+  background: #020617;
+  color: #e2e8f0;
+}
+
+body.tema-escuro .total {
+  color: #86efac;
+}
+
+body.tema-escuro .troco {
+  color: #93c5fd;
+}
+
+/* =========================
+   20. UTILITÁRIOS
+   ========================= */
+
+.oculto,
+#telaLogin.oculto,
+#sistemaPrincipal.oculto {
+  display: none !important;
+}
+
+.sistema-principal {
+  min-height: 100vh;
+}
+
+/* =========================
+   21. RESPONSIVIDADE
+   ========================= */
+
+@media (max-width: 1050px) {
+  .conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-card,
+  .recibo-card,
+  .itens-card {
+    min-width: 0;
+  }
+
+  .btn-grande,
+  #descontoInput,
+  #recebidoInput {
+    width: 100%;
+    max-width: none;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cabecalho-direita {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .cabecalho h1 {
+    font-size: 1.55rem;
+  }
+
+  .conteudo,
+  .cadastros-grid {
+    padding: 12px;
+  }
+
+  .adicionar-area,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-largo {
+    grid-column: auto;
+  }
+
+  #btnRemover {
+    width: 100%;
+  }
+
+  .titulo-com-acoes {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .total {
+    font-size: 2.1rem;
+  }
+
+  .troco {
+    font-size: 1.55rem;
+  }
+}
+
+/* =========================
+   22. DASHBOARD
+   ========================= */
+
+.dashboard-page {
+  padding: 18px;
+  min-height: calc(100vh - 82px);
+  background:
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.08), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.07), transparent 30%),
+    var(--fundo);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  color: var(--texto);
+  font-size: 2rem;
+  font-weight: 950;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-header p {
+  margin: 5px 0 0;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dashboard-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 138px;
+  padding: 18px;
+  border-radius: var(--raio-grande);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(248, 250, 252, 0.98));
+  box-shadow:
+    var(--sombra-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(124, 58, 237, 0.38);
+  box-shadow:
+    0 18px 42px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.dashboard-card::before {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  top: -42px;
+  right: -42px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.13);
+}
+
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  right: 20px;
+  bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.16),
+    rgba(37, 99, 235, 0.11)
+  );
+  transform: rotate(12deg);
+}
+
+.dashboard-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-bottom: 12px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.dashboard-card strong {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-bottom: 8px;
+  color: var(--texto);
+  font-size: 2rem;
+  font-weight: 950;
+  line-height: 1.1;
+}
+
+.dashboard-card small {
+  position: relative;
+  z-index: 1;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.dashboard-card.destaque-verde::before {
+  background: rgba(22, 163, 74, 0.16);
+}
+
+.dashboard-card.destaque-verde strong {
+  color: var(--verde);
+}
+
+.dashboard-card.destaque-alerta::before {
+  background: rgba(245, 158, 11, 0.22);
+}
+
+.dashboard-card.destaque-alerta strong {
+  color: var(--amarelo-escuro);
+}
+
+.dashboard-card.destaque-azul::before {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.dashboard-card.destaque-azul strong {
+  color: var(--azul);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.dashboard-box {
+  min-width: 0;
+  border-radius: var(--raio-grande);
+}
+
+.dashboard-box h3 {
+  margin-bottom: 14px;
+}
+
+.dashboard-tabela {
+  min-height: 300px;
+  max-height: 370px;
+  overflow: auto;
+}
+
+.dashboard-tabela table {
+  min-width: 100%;
+}
+
+.dashboard-tabela tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.18),
+    rgba(255, 255, 255, 0.04)
+  );
+  box-shadow: inset 4px 0 0 rgba(124, 58, 237, 0.75);
+}
+
+/* Dashboard no tema escuro */
+body.tema-escuro .dashboard-page {
+  background:
+    radial-gradient(circle at top right, rgba(129, 140, 248, 0.10), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(96, 165, 250, 0.08), transparent 30%),
+    var(--fundo);
+}
+
+body.tema-escuro .dashboard-card {
+  background:
+    linear-gradient(180deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body.tema-escuro .dashboard-card::before {
+  background: rgba(129, 140, 248, 0.18);
+}
+
+body.tema-escuro .dashboard-card::after {
+  background: linear-gradient(
+    135deg,
+    rgba(129, 140, 248, 0.16),
+    rgba(96, 165, 250, 0.10)
+  );
+}
+
+body.tema-escuro .dashboard-card strong {
+  color: #ffffff;
+}
+
+body.tema-escuro .dashboard-card.destaque-verde strong {
+  color: #86efac;
+}
+
+body.tema-escuro .dashboard-card.destaque-alerta strong {
+  color: #fde68a;
+}
+
+body.tema-escuro .dashboard-card.destaque-azul strong {
+  color: #93c5fd;
+}
+
+/* Responsividade do Dashboard */
+@media (max-width: 1150px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(190px, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .dashboard-page {
+    padding: 12px;
+  }
+
+  .dashboard-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dashboard-header h2 {
+    font-size: 1.65rem;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    min-height: 120px;
+  }
+
+  .dashboard-card strong {
+    font-size: 1.65rem;
+  }
+}
+/* =========================
+   MENU LATERAL ESQUERDO FIXO
+   Mantém o visual original, apenas fixa as abas.
+   ========================= */
+
+.sistema-principal {
+  display: block;
+  min-height: 100vh;
+}
+
+.sistema-principal .cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+
+  width: 270px;
+  min-width: 270px;
+  height: 100vh;
+  min-height: 100vh;
+
+  padding: 20px 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+
+  overflow-y: auto;
+}
+
+.sistema-principal .cabecalho-esquerda {
+  width: 100%;
+  gap: 18px;
+}
+
+.sistema-principal .cabecalho h1 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.sistema-principal .menu-principal {
+  width: 100%;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+.sistema-principal .menu-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 11px 13px;
+}
+
+.sistema-principal .cabecalho-direita {
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.sistema-principal .btn-tema,
+.sistema-principal .data-hora,
+.sistema-principal #dataHora {
+  width: 100%;
+}
+
+.sistema-principal main {
+  width: calc(100% - 270px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 270px;
+}
+
+.sistema-principal .conteudo {
+  min-height: 100vh;
+}
+
+@media (max-width: 760px) {
+  .sistema-principal {
+    display: block;
+  }
+
+  .sistema-principal .cabecalho {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+  }
+
+  .sistema-principal main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .sistema-principal .menu-principal {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sistema-principal .menu-btn {
+    width: auto;
+    text-align: center;
+  }
+}
+
+.btn-sair-menu,
+#btnSair.btn-sair-menu {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+  font-weight: 900;
+  text-align: center;
+
+  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 20px rgba(220, 38, 38, 0.20);
+}
+
+
+/* =========================
+   23. PERMISSÕES / ACESSO BLOQUEADO
+   ========================= */
+
+.menu-btn.menu-bloqueado {
+  opacity: 0.58;
+  position: relative;
+}
+
+.menu-btn.menu-bloqueado::after {
+  content: "🔒";
+  float: right;
+}
+
+.modal-permissao {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.modal-permissao.mostrar {
+  display: flex;
+}
+
+.modal-permissao-fundo {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.40);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.modal-permissao-card {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  padding: 30px;
+  border-radius: var(--raio-grande);
+  background: var(--card);
+  color: var(--texto);
+  border: 1px solid var(--borda-suave);
+  box-shadow: var(--sombra-forte);
+  text-align: center;
+  animation: entradaTela 0.25s ease both;
+}
+
+.modal-permissao-icone {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  font-size: 38px;
+  background: linear-gradient(135deg, var(--primario-claro), rgba(124, 58, 237, 0.14));
+}
+
+.modal-permissao-card h2 {
+  margin: 0 0 10px;
+  color: var(--texto);
+  font-size: 1.6rem;
+  font-weight: 950;
+}
+
+.modal-permissao-card p {
+  margin: 0 0 22px;
+  color: var(--texto-suave);
+  font-weight: 750;
+}
+
+.login-ajuda {
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+body.tema-escuro .modal-permissao-card {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+body.tema-escuro .modal-permissao-icone {
+  background: rgba(129, 140, 248, 0.20);
+}
+
+
+/* =========================
+   24. CAMPO OBRIGATORIO
+   ========================= */
+
+.campo-obrigatorio {
+  color: #dc2626;
+  font-weight: 900;
+  margin-left: 4px;
+}
+
+.input-obrigatorio-vazio {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16) !important;
+  background-color: #fff7f7 !important;
+}
+
+.select-custom.input-obrigatorio-vazio,
+select.input-obrigatorio-vazio {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16) !important;
+}
+
+/* =========================
+   25. CAMPOS COM TAMANHO EXATO NOS CADASTROS
+   ========================= */
+
+/* O formulário agora encaixa os campos lado a lado,
+   sem criar colunas grandes com espaço vazio */
+.form-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: 12px 12px !important;
+}
+
+/* Cada bloco de campo fica apenas do tamanho necessário */
+.form-grid > div {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+}
+
+/* Inputs e selects ocupam o tamanho do bloco */
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.form-grid .select-botao,
+.form-grid .select-animado {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* =========================
+   DOCUMENTOS
+   ========================= */
+
+/* CPF/CNPJ */
+.form-grid > div:has(#clienteCpfCadastro),
+.form-grid > div:has(#fornecedorCpfCnpjCadastro) {
+  width: 180px !important;
+}
+
+/* CPF funcionário */
+.form-grid > div:has(#funcionarioCpfCadastro) {
+  width: 150px !important;
+}
+
+/* RG */
+.form-grid > div:has(#clienteRgCadastro),
+.form-grid > div:has(#fornecedorRgCadastro),
+.form-grid > div:has(#funcionarioRgCadastro) {
+  width: 145px !important;
+}
+
+/* CNH */
+.form-grid > div:has(#funcionarioCnhCadastro) {
+  width: 145px !important;
+}
+
+/* Carteira de trabalho */
+.form-grid > div:has(#funcionarioCarteiraTrabalhoCadastro) {
+  width: 170px !important;
+}
+
+/* CEP */
+.form-grid > div:has(#clienteCepCadastro),
+.form-grid > div:has(#fornecedorCepCadastro),
+.form-grid > div:has(#funcionarioCepCadastro) {
+  width: 125px !important;
+}
+
+/* =========================
+   DATAS
+   ========================= */
+
+.form-grid > div:has(#clienteDataNascimentoCadastro),
+.form-grid > div:has(#fornecedorDataNascimentoCadastro),
+.form-grid > div:has(#funcionarioDataNascimentoCadastro) {
+  width: 170px !important;
+}
+
+/* =========================
+   CELULARES
+   ========================= */
+
+
+/* =========================
+   CAMPOS CURTOS
+   ========================= */
+
+.form-grid > div:has(#clienteNumeroCadastro),
+.form-grid > div:has(#fornecedorNumeroCadastro),
+.form-grid > div:has(#funcionarioNumeroCadastro) {
+  width: 105px !important;
+}
+
+.form-grid > div:has(#paisSiglaCadastro),
+.form-grid > div:has(#estadoSiglaCadastro) {
+  width: 90px !important;
+}
+
+.form-grid > div:has(#condicaoParcelasCadastro) {
+  width: 110px !important;
+}
+
+.form-grid > div:has(#produtoEstoqueCadastro) {
+  width: 110px !important;
+}
+
+/* =========================
+   VALORES
+   ========================= */
+
+.form-grid > div:has(#produtoPrecoCadastro),
+.form-grid > div:has(#clienteLimiteCreditoCadastro),
+.form-grid > div:has(#fornecedorLimiteCreditoCadastro),
+.form-grid > div:has(#funcionarioSalarioCadastro) {
+  width: 150px !important;
+}
+
+/* =========================
+   NOMES E CAMPOS PRINCIPAIS
+   ========================= */
+
+.form-grid > div:has(#clienteNomeCadastro),
+.form-grid > div:has(#fornecedorNomeCadastro),
+.form-grid > div:has(#funcionarioNomeCadastro) {
+  width: 300px !important;
+}
+
+.form-grid > div:has(#produtoNomeCadastro) {
+  width: 320px !important;
+}
+
+.form-grid > div:has(#paisNomeCadastro),
+.form-grid > div:has(#estadoNomeCadastro),
+.form-grid > div:has(#cidadeNomeCadastro) {
+  width: 260px !important;
+}
+
+/* =========================
+   APELIDO / BAIRRO / COMPLEMENTO
+   ========================= */
+
+.form-grid > div:has(#clienteApelidoCadastro),
+.form-grid > div:has(#fornecedorApelidoCadastro),
+.form-grid > div:has(#funcionarioApelidoCadastro) {
+  width: 230px !important;
+}
+
+.form-grid > div:has(#clienteBairroCadastro),
+.form-grid > div:has(#fornecedorBairroCadastro),
+.form-grid > div:has(#funcionarioBairroCadastro) {
+  width: 220px !important;
+}
+
+.form-grid > div:has(#clienteComplementoCadastro),
+.form-grid > div:has(#fornecedorComplementoCadastro),
+.form-grid > div:has(#funcionarioComplementoCadastro) {
+  width: 230px !important;
+}
+
+/* =========================
+   E-MAIL E ENDEREÇO
+   ========================= */
+
+.form-grid > div:has(#clienteEmailCadastro),
+.form-grid > div:has(#fornecedorEmailCadastro),
+.form-grid > div:has(#funcionarioEmailCadastro) {
+  width: 300px !important;
+}
+
+.form-grid > div:has(#clienteEnderecoCadastro),
+.form-grid > div:has(#fornecedorEnderecoCadastro),
+.form-grid > div:has(#funcionarioEnderecoCadastro) {
+  width: 420px !important;
+}
+
+/* =========================
+   SELECTS DE LOCALIDADE
+   ========================= */
+
+.form-grid > div:has(#clientePaisCadastro),
+.form-grid > div:has(#fornecedorPaisCadastro),
+.form-grid > div:has(#funcionarioPaisCadastro),
+.form-grid > div:has(#estadoPaisCadastro) {
+  width: 230px !important;
+}
+
+.form-grid > div:has(#clienteEstadoCadastro),
+.form-grid > div:has(#fornecedorEstadoCadastro),
+.form-grid > div:has(#funcionarioEstadoCadastro),
+.form-grid > div:has(#cidadeEstadoCadastro) {
+  width: 230px !important;
+}
+
+.form-grid > div:has(#clienteCidadeCadastro),
+.form-grid > div:has(#fornecedorCidadeCadastro),
+.form-grid > div:has(#funcionarioCidadeCadastro) {
+  width: 240px !important;
+}
+
+/* =========================
+   SELECTS MÉDIOS
+   ========================= */
+
+.form-grid > div:has(#funcionarioCargoCadastro) {
+  width: 220px !important;
+}
+
+.form-grid > div:has(#produtoUnidadeCadastro) {
+  width: 180px !important;
+}
+
+.form-grid > div:has(#produtoCategoriaCadastro) {
+  width: 230px !important;
+}
+
+.form-grid > div:has(#clienteAtivoCadastro),
+.form-grid > div:has(#fornecedorAtivoCadastro),
+.form-grid > div:has(#funcionarioAtivoCadastro),
+.form-grid > div:has(#condicaoAtivoCadastro) {
+  width: 130px !important;
+}
+
+.form-grid > div:has(#clienteGeneroCadastro),
+.form-grid > div:has(#fornecedorGeneroCadastro),
+.form-grid > div:has(#funcionarioGeneroCadastro) {
+  width: 190px !important;
+}
+
+.form-grid > div:has(#clienteFormaPagamentoCadastro),
+.form-grid > div:has(#fornecedorFormaPagamentoCadastro) {
+  width: 290px !important;
+}
+
+/* =========================
+   CADASTROS SIMPLES
+   ========================= */
+
+.form-grid > div:has(#cargoNomeCadastro),
+.form-grid > div:has(#categoriaNomeCadastro) {
+  width: 260px !important;
+}
+
+.form-grid > div:has(#condicaoDescricaoCadastro) {
+  width: 260px !important;
+}
+
+/* =========================
+   BOTÕES
+   ========================= */
+
+.form-grid > .acoes-form {
+  width: auto !important;
+  min-width: 230px !important;
+  display: flex !important;
+  gap: 8px !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+}
+
+/* =========================
+   CAMPOS DA VENDA
+   ========================= */
+
+#quantidadeInput {
+  max-width: 100px !important;
+  text-align: center;
+}
+
+#descontoInput {
+  max-width: 110px !important;
+  text-align: center;
+}
+
+#recebidoInput {
+  max-width: 150px !important;
+  text-align: center;
+}
+
+/* =========================
+   SELECT ANIMADO
+   ========================= */
+
+.form-grid .select-animado {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.form-grid .select-botao {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* =========================
+   RESPONSIVO
+   ========================= */
+
+@media (max-width: 760px) {
+  .form-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .form-grid > div,
+  .form-grid > .acoes-form {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .form-grid input,
+  .form-grid select,
+  .form-grid textarea,
+  .form-grid .select-botao,
+  .form-grid .select-animado {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+.form-separador {
+  width: 100% !important;
+  flex-basis: 100% !important;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda-suave);
+  color: var(--primario);
+  font-weight: 950;
+  font-size: 1rem;
+}
+
+/* =========================
+   26. CONSULTA + FORMULÁRIO SOBREPOSTO CENTRAL NA TELA
+   ========================= */
+
+/* Consulta normal */
+.cadastro-consulta-card {
+  width: 100%;
+}
+
+/* Topo da consulta */
+.cadastro-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.cadastro-topo h2 {
+  margin-bottom: 0;
+}
+
+.cadastro-topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Formulário oculto */
+.cadastro-form-card.oculto {
+  display: none !important;
+}
+
+/* Modal centralizado na tela inteira */
+.cadastro-form-card:not(.oculto) {
+  position: fixed !important;
+
+  top: 18px !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+
+  transform: translateX(-50%) !important;
+
+  z-index: 4500 !important;
+
+  display: block !important;
+
+  width: min(960px, calc(100vw - 340px)) !important;
+  max-width: 960px !important;
+
+  height: auto !important;
+  max-height: calc(100vh - 36px) !important;
+
+  overflow: visible !important;
+
+  padding: 16px 18px !important;
+
+  border-radius: 18px !important;
+  border: 1px solid var(--borda-suave) !important;
+
+  background: var(--card) !important;
+  color: var(--texto) !important;
+
+  box-shadow:
+    0 28px 80px rgba(15, 23, 42, 0.38),
+    0 0 0 9999px rgba(15, 23, 42, 0.45) !important;
+
+  animation: formularioCentralEntrada 0.22s ease both;
+}
+
+/* Animação */
+@keyframes formularioCentralEntrada {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+/* Título */
+.cadastro-form-card:not(.oculto) h2 {
+  position: static !important;
+
+  margin: 0 0 10px !important;
+  padding: 0 0 10px !important;
+
+  background: transparent !important;
+  border-bottom: 1px solid var(--borda-suave);
+  border-radius: 0 !important;
+
+  font-size: 1rem !important;
+}
+
+/* Formulário interno compacto */
+.cadastro-form-card:not(.oculto) .form-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+
+  gap: 8px 10px !important;
+
+  padding-bottom: 0 !important;
+}
+
+/* Labels menores */
+.cadastro-form-card:not(.oculto) label {
+  margin: 6px 0 4px !important;
+  font-size: 0.82rem !important;
+}
+
+/* Inputs menores */
+.cadastro-form-card:not(.oculto) input,
+.cadastro-form-card:not(.oculto) select,
+.cadastro-form-card:not(.oculto) textarea,
+.cadastro-form-card:not(.oculto) .select-botao {
+  min-height: 36px !important;
+  padding: 7px 9px !important;
+  font-size: 0.88rem !important;
+  border-radius: 9px !important;
+}
+
+/* Separadores */
+.form-separador {
+  width: 100% !important;
+  flex-basis: 100% !important;
+
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+
+  border-top: 1px solid var(--borda-suave);
+
+  color: var(--primario);
+  font-weight: 950;
+  font-size: 0.9rem !important;
+}
+
+/* Botões */
+.cadastro-form-card:not(.oculto) .acoes-form {
+  width: 100% !important;
+  flex-basis: 100% !important;
+
+  padding-top: 10px !important;
+  margin-top: 8px !important;
+
+  border-top: 1px solid var(--borda-suave);
+}
+
+.cadastro-form-card:not(.oculto) .acoes-form .btn {
+  min-height: 36px !important;
+  padding: 8px 13px !important;
+}
+
+/* Tema escuro */
+body.tema-escuro .cadastro-form-card:not(.oculto) {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 9999px rgba(0, 0, 0, 0.55) !important;
+}
+
+body.tema-escuro .cadastro-form-card:not(.oculto) h2 {
+  border-bottom-color: #475569;
+}
+
+/* =========================
+   LARGURA DOS CAMPOS NO MODAL
+   ========================= */
+
+/* Tipo */
+.cadastro-form-card:not(.oculto) div:has(#clienteTipoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorTipoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioTipoCadastro) {
+  width: 150px !important;
+}
+
+/* Nome principal */
+.cadastro-form-card:not(.oculto) div:has(#clienteNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoNomeCadastro) {
+  width: 250px !important;
+}
+
+/* Apelido */
+.cadastro-form-card:not(.oculto) div:has(#clienteApelidoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorApelidoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioApelidoCadastro) {
+  width: 200px !important;
+}
+
+/* Gênero */
+.cadastro-form-card:not(.oculto) div:has(#clienteGeneroCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorGeneroCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioGeneroCadastro) {
+  width: 150px !important;
+}
+
+/* Data */
+.cadastro-form-card:not(.oculto) div:has(#clienteDataNascimentoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorDataNascimentoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioDataNascimentoCadastro) {
+  width: 150px !important;
+}
+
+/* Endereço */
+.cadastro-form-card:not(.oculto) div:has(#clienteEnderecoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorEnderecoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioEnderecoCadastro) {
+  width: 300px !important;
+}
+
+/* Número */
+.cadastro-form-card:not(.oculto) div:has(#clienteNumeroCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorNumeroCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioNumeroCadastro) {
+  width: 80px !important;
+}
+
+/* Bairro e complemento */
+.cadastro-form-card:not(.oculto) div:has(#clienteBairroCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorBairroCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioBairroCadastro),
+.cadastro-form-card:not(.oculto) div:has(#clienteComplementoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorComplementoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioComplementoCadastro) {
+  width: 170px !important;
+}
+
+/* CEP */
+.cadastro-form-card:not(.oculto) div:has(#clienteCepCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorCepCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioCepCadastro) {
+  width: 110px !important;
+}
+
+/* País, estado, cidade */
+.cadastro-form-card:not(.oculto) div:has(#clientePaisCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorPaisCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioPaisCadastro),
+.cadastro-form-card:not(.oculto) div:has(#estadoPaisCadastro),
+.cadastro-form-card:not(.oculto) div:has(#clienteEstadoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorEstadoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioEstadoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#cidadeEstadoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#clienteCidadeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorCidadeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioCidadeCadastro) {
+  width: 170px !important;
+}
+
+/* Celular */
+
+/* E-mail */
+.cadastro-form-card:not(.oculto) div:has(#clienteEmailCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorEmailCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioEmailCadastro) {
+  width: 220px !important;
+}
+
+/* CPF/CNPJ */
+.cadastro-form-card:not(.oculto) div:has(#clienteCpfCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorCpfCnpjCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioCpfCadastro) {
+  width: 150px !important;
+}
+
+/* RG */
+.cadastro-form-card:not(.oculto) div:has(#clienteRgCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorRgCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioRgCadastro) {
+  width: 115px !important;
+}
+
+/* Condição */
+.cadastro-form-card:not(.oculto) div:has(#clienteFormaPagamentoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorFormaPagamentoCadastro) {
+  width: 230px !important;
+}
+
+/* Limite, salário e preço */
+.cadastro-form-card:not(.oculto) div:has(#clienteLimiteCreditoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorLimiteCreditoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioSalarioCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoPrecoCadastro) {
+  width: 120px !important;
+}
+
+/* Ativo */
+.cadastro-form-card:not(.oculto) div:has(#clienteAtivoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorAtivoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioAtivoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#condicaoAtivoCadastro) {
+  width: 110px !important;
+}
+
+/* Funcionário */
+.cadastro-form-card:not(.oculto) div:has(#funcionarioCargoCadastro) {
+  width: 170px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#funcionarioCnhCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioCarteiraTrabalhoCadastro) {
+  width: 140px !important;
+}
+
+/* Produto */
+.cadastro-form-card:not(.oculto) div:has(#produtoEstoqueCadastro) {
+  width: 95px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#produtoUnidadeCadastro) {
+  width: 145px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#produtoCategoriaCadastro) {
+  width: 190px !important;
+}
+
+/* Cadastros simples */
+#formCardPais:not(.oculto),
+#formCardEstado:not(.oculto),
+#formCardCidade:not(.oculto),
+#formCardCargo:not(.oculto),
+#formCardCategoria:not(.oculto),
+#formCardCondicao:not(.oculto) {
+  width: 560px !important;
+  max-width: calc(100vw - 40px) !important;
+}
+
+/* Campos simples */
+.cadastro-form-card:not(.oculto) div:has(#paisNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#estadoNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#cidadeNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#cargoNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#categoriaNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#condicaoDescricaoCadastro) {
+  width: 240px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#paisSiglaCadastro),
+.cadastro-form-card:not(.oculto) div:has(#estadoSiglaCadastro),
+.cadastro-form-card:not(.oculto) div:has(#condicaoParcelasCadastro) {
+  width: 95px !important;
+}
+
+/* =========================
+   TELA MÉDIA
+   ========================= */
+
+@media (max-width: 1200px) {
+  .cadastro-form-card:not(.oculto) {
+    top: 14px !important;
+    left: 50% !important;
+    right: auto !important;
+
+    transform: translateX(-50%) !important;
+
+    width: calc(100vw - 340px) !important;
+    max-width: none !important;
+
+    max-height: calc(100vh - 28px) !important;
+    overflow-y: auto !important;
+  }
+
+  #formCardPais:not(.oculto),
+  #formCardEstado:not(.oculto),
+  #formCardCidade:not(.oculto),
+  #formCardCargo:not(.oculto),
+  #formCardCategoria:not(.oculto),
+  #formCardCondicao:not(.oculto) {
+    width: min(560px, calc(100vw - 340px)) !important;
+    max-width: none !important;
+  }
+}
+
+/* =========================
+   CELULAR
+   ========================= */
+
+@media (max-width: 760px) {
+  .cadastro-topo {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cadastro-topo-acoes {
+    width: 100%;
+  }
+
+  .cadastro-topo-acoes .btn {
+    width: 100%;
+  }
+
+  .cadastro-form-card:not(.oculto),
+  #formCardProduto:not(.oculto),
+  #formCardPais:not(.oculto),
+  #formCardEstado:not(.oculto),
+  #formCardCidade:not(.oculto),
+  #formCardCargo:not(.oculto),
+  #formCardCategoria:not(.oculto),
+  #formCardCondicao:not(.oculto) {
+    top: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+
+    transform: none !important;
+
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+
+    overflow-y: auto !important;
+
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .cadastro-form-card:not(.oculto) .form-grid > div,
+  .cadastro-form-card:not(.oculto) .acoes-form {
+    width: 100% !important;
+  }
+}
+
+/* =========================
+   27. BOTÕES DO FORMULÁRIO À DIREITA
+   ========================= */
+
+.cadastro-form-card:not(.oculto) .acoes-form {
+  width: 100% !important;
+  flex-basis: 100% !important;
+
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+
+  gap: 8px !important;
+
+  padding-top: 10px !important;
+  margin-top: 8px !important;
+
+  border-top: 1px solid var(--borda-suave);
+}
+
+.cadastro-form-card:not(.oculto) .acoes-form .btn {
+  min-height: 36px !important;
+  padding: 8px 16px !important;
+}
+
+/* No celular, os botões ocupam a largura toda */
+@media (max-width: 760px) {
+  .cadastro-form-card:not(.oculto) .acoes-form {
+    justify-content: stretch !important;
+  }
+
+  .cadastro-form-card:not(.oculto) .acoes-form .btn {
+    flex: 1 !important;
+    width: 100% !important;
+  }
+}
+
+/* =========================
+   29. CONSULTA DE SELEÇÃO
+   País / Estado / Cidade / Categoria / Unidade
+   ========================= */
+
+.campo-com-botao {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.campo-com-botao input {
+  flex: 1;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.campo-com-botao button {
+  min-width: 42px;
+  height: 36px;
+  padding: 0 10px;
+}
+
+body.tema-escuro .campo-com-botao input {
+  background: #111827;
+  color: #f8fafc;
+}
+
+.modal-consulta-selecao {
+  position: fixed;
+  inset: 0;
+  z-index: 9500 !important;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+.modal-consulta-selecao.mostrar {
+  display: flex;
+}
+
+.modal-consulta-fundo,
+.modal-consulta-selecao .modal-consulta-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: 9501 !important;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.modal-consulta-card,
+.modal-consulta-selecao .modal-consulta-card {
+  position: relative;
+  z-index: 9502 !important;
+
+  width: min(760px, 100%);
+  max-height: calc(100vh - 40px);
+
+  overflow: auto;
+
+  padding: 18px;
+
+  background: var(--card);
+  color: var(--texto);
+
+  border: 1px solid var(--borda-suave);
+  border-radius: 18px;
+
+  box-shadow: var(--sombra-forte);
+}
+
+.modal-consulta-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid var(--borda-suave);
+}
+
+.modal-consulta-topo h2 {
+  margin: 0;
+
+  font-size: 1.05rem;
+  font-weight: 950;
+}
+
+.modal-consulta-topo .btn-consulta-extra {
+  margin-left: auto;
+}
+
+.modal-consulta-topo #btnFecharConsultaSelecao {
+  margin-left: 0;
+}
+
+.modal-consulta-filtro {
+  margin-bottom: 12px;
+}
+
+.modal-consulta-filtro input {
+  width: 100%;
+}
+
+.modal-consulta-tabela {
+  max-height: 420px;
+  overflow: auto;
+
+  border: 1px solid var(--borda-suave);
+  border-radius: 12px;
+}
+
+.modal-consulta-tabela table {
+  width: 100%;
+}
+
+.modal-consulta-tabela tbody tr {
+  cursor: pointer;
+}
+
+.modal-consulta-tabela tbody tr:hover {
+  background: rgba(79, 70, 229, 0.14);
+}
+
+.modal-consulta-tabela .btn-pequeno {
+  min-height: 30px;
+  padding: 6px 10px;
+
+  font-size: 0.82rem;
+}
+
+body.tema-escuro .modal-consulta-card {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+/* =========================
+   30. CAMPO UF
+   ========================= */
+
+.form-grid > div:has(#clienteUfCadastro),
+.form-grid > div:has(#fornecedorUfCadastro),
+.form-grid > div:has(#funcionarioUfCadastro),
+.cadastro-form-card:not(.oculto) div:has(#clienteUfCadastro),
+.cadastro-form-card:not(.oculto) div:has(#fornecedorUfCadastro),
+.cadastro-form-card:not(.oculto) div:has(#funcionarioUfCadastro) {
+  width: 70px !important;
+}
+
+#clienteUfCadastro,
+#fornecedorUfCadastro,
+#funcionarioUfCadastro {
+  text-align: center !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+}
+
+@media (max-width: 760px) {
+  .form-grid > div:has(#clienteUfCadastro),
+  .form-grid > div:has(#fornecedorUfCadastro),
+  .form-grid > div:has(#funcionarioUfCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#clienteUfCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#fornecedorUfCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#funcionarioUfCadastro) {
+    width: 100% !important;
+  }
+}
+
+/* =========================
+   31. CADASTRO SECUNDÁRIO
+   Cadastro aberto por cima de outro cadastro
+   ========================= */
+
+.cadastro-form-card.modal-cadastro-secundario:not(.oculto) {
+  z-index: 7600 !important;
+
+  box-shadow:
+    0 30px 90px rgba(15, 23, 42, 0.48),
+    0 0 0 9999px rgba(15, 23, 42, 0.58) !important;
+}
+
+body.tema-escuro .cadastro-form-card.modal-cadastro-secundario:not(.oculto) {
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.65),
+    0 0 0 9999px rgba(0, 0, 0, 0.62) !important;
+}
+
+/* =========================
+   32. NÍVEIS DOS CADASTROS SECUNDÁRIOS
+   Cidade / Estado / País / Unidade / Categoria
+   ========================= */
+
+.cadastro-form-card.modal-cadastro-secundario.modal-nivel-1:not(.oculto) {
+  z-index: 7600 !important;
+}
+
+.cadastro-form-card.modal-cadastro-secundario.modal-nivel-2:not(.oculto) {
+  z-index: 7800 !important;
+}
+
+.cadastro-form-card.modal-cadastro-secundario.modal-nivel-3:not(.oculto) {
+  z-index: 8000 !important;
+}
+
+.cadastro-form-card.modal-cadastro-secundario.modal-nivel-4:not(.oculto) {
+  z-index: 8200 !important;
+}
+
+/* =========================
+   33. CAMPOS DE CONSULTA
+   Produto / Categoria / Unidade
+   ========================= */
+
+.form-grid > div:has(#produtoUnidadeNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoUnidadeNomeCadastro) {
+  width: 180px !important;
+}
+
+.form-grid > div:has(#produtoCategoriaNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoCategoriaNomeCadastro) {
+  width: 230px !important;
+}
+
+.form-grid > div:has(#produtoUnidadeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoUnidadeCadastro) {
+  width: 180px !important;
+}
+
+.form-grid > div:has(#produtoCategoriaCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoCategoriaCadastro) {
+  width: 230px !important;
+}
+
+/* =========================
+   34. CADASTRO DE UNIDADE
+   ========================= */
+
+#formCardUnidade:not(.oculto) {
+  width: 620px !important;
+  max-width: calc(100vw - 40px) !important;
+}
+
+.form-grid > div:has(#unidadeSiglaCadastro),
+.cadastro-form-card:not(.oculto) div:has(#unidadeSiglaCadastro) {
+  width: 120px !important;
+}
+
+.form-grid > div:has(#unidadeDescricaoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#unidadeDescricaoCadastro) {
+  width: 260px !important;
+}
+
+.form-grid > div:has(#unidadeAtivoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#unidadeAtivoCadastro) {
+  width: 120px !important;
+}
+
+/* =========================
+   35. CADASTRO DE PARCELA
+   ========================= */
+
+#formCardParcela:not(.oculto) {
+  width: 620px !important;
+  max-width: calc(100vw - 40px) !important;
+}
+
+.form-grid > div:has(#parcelaDescricaoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#parcelaDescricaoCadastro) {
+  width: 260px !important;
+}
+
+.form-grid > div:has(#parcelaQuantidadeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#parcelaQuantidadeCadastro) {
+  width: 120px !important;
+}
+
+.form-grid > div:has(#parcelaAtivoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#parcelaAtivoCadastro) {
+  width: 120px !important;
+}
+
+/* =========================
+   36. CONDIÇÃO DE PAGAMENTO COMPLETA
+   ========================= */
+
+#formCardCondicao:not(.oculto) {
+  width: min(960px, calc(100vw - 340px)) !important;
+  max-width: 960px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoDescricaoCadastro) {
+  width: 300px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoMultaCadastro),
+.cadastro-form-card:not(.oculto) div:has(#condicaoJurosCadastro),
+.cadastro-form-card:not(.oculto) div:has(#condicaoDescontoCadastro) {
+  width: 115px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoAtivoCadastro) {
+  width: 120px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoParcelaNumeroCadastro) {
+  width: 110px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoParcelaDiasCadastro) {
+  width: 110px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoParcelaPercentualCadastro) {
+  width: 130px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoParcelaFormaCadastro) {
+  width: 220px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#btnAdicionarParcelaCondicao) {
+  width: 170px !important;
+}
+
+.cadastro-form-card:not(.oculto) div:has(#condicaoTotalPercentualCadastro) {
+  width: 130px !important;
+}
+
+#condicaoTotalPercentualCadastro {
+  text-align: center;
+  font-weight: 900;
+}
+
+/* =========================
+   37. TABELA DE PARCELAS DA CONDIÇÃO
+   ========================= */
+
+.tabela-parcelas-condicao {
+  width: 100% !important;
+  flex-basis: 100% !important;
+
+  min-height: 130px !important;
+  max-height: 230px !important;
+
+  overflow: auto;
+
+  margin-top: 4px;
+}
+
+.tabela-parcelas-condicao table {
+  width: 100%;
+}
+
+.tabela-parcelas-condicao th,
+.tabela-parcelas-condicao td {
+  white-space: nowrap;
+  padding: 8px 10px;
+}
+
+.tabela-parcelas-condicao .btn-pequeno {
+  min-height: 28px;
+  padding: 5px 9px;
+  font-size: 0.8rem;
+}
+
+/* =========================
+   38. TABELA DE CONDIÇÕES
+   ========================= */
+
+#consultaCondicoes .tabela-wrapper {
+  min-height: 420px;
+}
+
+#consultaCondicoes table {
+  min-width: 1000px;
+}
+
+#consultaCondicoes th:nth-child(1),
+#consultaCondicoes td:nth-child(1) {
+  width: 80px;
+}
+
+#consultaCondicoes th:nth-child(2),
+#consultaCondicoes td:nth-child(2) {
+  width: 240px;
+}
+
+#consultaCondicoes th:nth-child(3),
+#consultaCondicoes td:nth-child(3) {
+  width: 120px;
+}
+
+#consultaCondicoes th:nth-child(4),
+#consultaCondicoes td:nth-child(4),
+#consultaCondicoes th:nth-child(5),
+#consultaCondicoes td:nth-child(5),
+#consultaCondicoes th:nth-child(6),
+#consultaCondicoes td:nth-child(6) {
+  width: 130px;
+}
+
+#consultaCondicoes th:nth-child(7),
+#consultaCondicoes td:nth-child(7) {
+  width: 110px;
+}
+
+#consultaCondicoes th:nth-child(8),
+#consultaCondicoes td:nth-child(8) {
+  width: 180px;
+}
+
+/* =========================
+   39. RESPONSIVIDADE FINAL DOS MODAIS
+   ========================= */
+
+@media (max-width: 1200px) {
+  #formCardCondicao:not(.oculto) {
+    width: calc(100vw - 340px) !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #formCardCondicao:not(.oculto),
+  #formCardUnidade:not(.oculto),
+  #formCardParcela:not(.oculto) {
+    top: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+
+    transform: none !important;
+
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+
+    overflow-y: auto !important;
+  }
+
+  .cadastro-form-card:not(.oculto) div:has(#condicaoDescricaoCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoMultaCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoJurosCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoDescontoCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoAtivoCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoParcelaNumeroCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoParcelaDiasCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoParcelaPercentualCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoParcelaFormaCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#btnAdicionarParcelaCondicao),
+  .cadastro-form-card:not(.oculto) div:has(#condicaoTotalPercentualCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#produtoUnidadeNomeCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#produtoCategoriaNomeCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#unidadeSiglaCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#unidadeDescricaoCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#unidadeAtivoCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#parcelaDescricaoCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#parcelaQuantidadeCadastro),
+  .cadastro-form-card:not(.oculto) div:has(#parcelaAtivoCadastro) {
+    width: 100% !important;
+  }
+}
+
+/* =========================
+   MARCAS / DDD / PRODUTO BLOQUEADO
+   ========================= */
+
+.form-grid > div:has(#cidadeDddCadastro),
+.cadastro-form-card:not(.oculto) div:has(#cidadeDddCadastro) {
+  width: 90px !important;
+}
+
+.form-grid > div:has(#marcaNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#marcaNomeCadastro) {
+  width: 260px !important;
+}
+
+.form-grid > div:has(#marcaAtivoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#marcaAtivoCadastro) {
+  width: 120px !important;
+}
+
+.form-grid > div:has(#produtoMarcaNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoMarcaNomeCadastro) {
+  width: 210px !important;
+}
+
+.form-grid > div:has(#produtoCustoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#produtoCustoCadastro) {
+  width: 120px !important;
+}
+
+#produtoEstoqueCadastro[readonly],
+#produtoCustoCadastro[readonly] {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  cursor: not-allowed !important;
+  font-weight: 800 !important;
+}
+
+body.tema-escuro #produtoEstoqueCadastro[readonly],
+body.tema-escuro #produtoCustoCadastro[readonly] {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+#consultaProdutos table {
+  min-width: 1350px;
+}
+
+#consultaCidades table {
+  min-width: 950px;
+}
+
+#consultaMarcas table {
+  min-width: 850px;
+}
+
+/* =========================
+   FORMAS DE PAGAMENTO
+   ========================= */
+
+.form-grid > div:has(#formaPagamentoDescricaoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#formaPagamentoDescricaoCadastro) {
+  width: 280px !important;
+}
+
+.form-grid > div:has(#formaPagamentoAtivoCadastro),
+.cadastro-form-card:not(.oculto) div:has(#formaPagamentoAtivoCadastro) {
+  width: 120px !important;
+}
+
+.form-grid > div:has(#formaPagamentoNomeVenda) {
+  width: 100% !important;
+}
+
+#consultaFormasPagamento table {
+  min-width: 900px;
+}
+/* =========================
+   FORMA PGTO NA CONDIÇÃO
+   ========================= */
+
+.form-grid > div:has(#condicaoParcelaFormaNomeCadastro),
+.cadastro-form-card:not(.oculto) div:has(#condicaoParcelaFormaNomeCadastro) {
+  width: 230px !important;
+}
+
+/* Alterações solicitadas: regras limitadas às vendas e formulários. */
+#telaVenda .conteudo { display: flex; flex-direction: column; min-height: 0; }
+#telaVenda .conteudo > .card { width: 100%; min-width: 0; margin: 0; }
+#telaVenda .produto-card, #telaVenda .resumo-card {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end; gap: 16px; min-height: 0;
+}
+#telaVenda .card h2, #telaVenda .produto-detalhes { grid-column: 1 / -1; }
+#telaVenda .venda-campo { min-width: 0; }
+#telaVenda .adicionar-area { grid-column: span 2; margin: 0; }
+#telaVenda .produto-detalhes { display: flex; flex-wrap: wrap; gap: 16px 28px; border-top: 1px solid #cbd5e1; padding-top: 16px; }
+#telaVenda .produto-detalhes dt { font-size: 12px; color: #64748b; }
+#telaVenda .produto-detalhes dd { margin: 4px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+#telaVenda .recibo-card { min-height: 220px; }
+#telaVenda #reciboTexto { min-height: 180px; }
+.cadastro-form-card .campo-genero[hidden], .cadastro-form-card select[data-consulta] { display: none !important; }
+.cadastro-form-card .form-grid > .quebra-linha { flex-basis: 100% !important; height: 0; }
+#formCardFornecedor > .cadastro-topo { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+#formCardFornecedor > .cadastro-topo > div { width: 130px; }
+#formFornecedor > div:has(#fornecedorTelefoneCadastro) { width: 160px; }
+@media(max-width: 900px) {
+  #telaVenda .produto-card, #telaVenda .resumo-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 540px) {
+  #telaVenda .produto-card, #telaVenda .resumo-card { grid-template-columns: minmax(0, 1fr); }
+  #telaVenda .adicionar-area { grid-column: auto; }
+}
+/* O seletor legado div:has(Ativo) também alcança o cabeçalho: restaura sua largura. */
+#formCardFornecedor > .cadastro-topo { width: 100% !important; flex-wrap: nowrap; }
+#formCardFornecedor > .cadastro-topo h2 { flex: 1; width: auto !important; margin-bottom: 0; }
+#formCardFornecedor > .cadastro-topo > div { flex: 0 0 130px; width: 130px !important; margin-left: auto; }
+#formCardFornecedor.cadastro-form-card:not(.oculto) > .cadastro-topo { width: 100% !important; }
+
+/* Correções dos cadastros e consultas; dashboard e venda ficam fora. */
+#formCardCliente.cadastro-form-card:not(.oculto) > .pessoa-cabecalho,
+#formCardFuncionario.cadastro-form-card:not(.oculto) > .pessoa-cabecalho {
+  display: flex; width: 100% !important; flex-wrap: nowrap;
+  justify-content: space-between; align-items: center; gap: 20px;
+}
+#formCardCliente > .pessoa-cabecalho h2,
+#formCardFuncionario > .pessoa-cabecalho h2 { flex: 1; width: auto !important; margin-bottom: 0; }
+#formCardCliente.cadastro-form-card:not(.oculto) > .pessoa-cabecalho > div,
+#formCardFuncionario.cadastro-form-card:not(.oculto) > .pessoa-cabecalho > div {
+  flex: 0 0 130px; width: 130px !important; margin-left: auto;
+}
+.cadastro-form-card .form-grid > .codigo-cidade-campo { width: 85px !important; }
+.cadastro-form-card, .cadastro-form-card input, .cadastro-form-card select,
+.cadastro-form-card textarea, .cadastro-form-card button,
+.cadastro-form-card input::placeholder, .cadastro-consulta-card,
+.cadastro-consulta-card input, .cadastro-consulta-card button,
+.modal-consulta-selecao, .modal-consulta-selecao input,
+.modal-consulta-selecao button, .modal-consulta-selecao input::placeholder {
+  text-transform: uppercase !important;
+}
+
+/* Abas com rolagem; Tema, Sair e horário fixos no rodapé */
+@media (min-width: 761px) {
+  .sistema-principal .cabecalho {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sistema-principal .cabecalho-esquerda {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sistema-principal .cabecalho h1 {
+    flex-shrink: 0;
+  }
+
+  .sistema-principal .menu-principal {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+    overscroll-behavior: contain;
+  }
+
+  .sistema-principal .menu-principal .menu-btn {
+    flex-shrink: 0;
+  }
+
+  .sistema-principal .cabecalho-direita {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+}
+
+/* Botão Adicionar ao lado da Quantidade */
+#telaVenda .adicionar-area {
+  grid-template-columns: 100px 110px;
+  justify-content: start;
+  align-items: end;
+  gap: 12px;
+}
+
+.menu-titulo {
+  flex-shrink: 0;
+  flex-basis: auto;
+  margin: 8px 0 0;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.painel-compras {
+  margin: 18px;
+  min-width: 0;
+}
+
+.painel-compras fieldset {
+  min-width: 0;
+  padding: 12px;
+  margin: 0 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.painel-compras legend { padding: 0 6px; font-weight: 800; }
+
+.grade-compra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px 14px;
+}
+
+.grade-compra label { margin: 0; min-width: 0; }
+.grade-compra input,
+.grade-compra select { margin-top: 5px; }
+.linha-compra { grid-column: 1 / -1; }
+
+.acoes-compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.painel-compras .tabela-wrapper { min-height: 0; margin: 12px 0; }
+.tabela-itens-compra { min-width: 650px; }
+.tabela-itens-compra .produto-compra { min-width: 150px; }
+.tabela-itens-compra input { min-width: 85px; }
+.tabela-itens-compra output { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .sistema-principal .menu-titulo { flex-basis: 100%; }
+}
+
+.cadastro-form-card .form-grid > .contato-ddd {
+  width: 189px;
+  max-width: 100%;
+}
+
+#formCliente > div:has(> #clienteCidadeCadastro) {
+  width: min(230px, 100%) !important;
+}
+
+#formCliente .campo-com-botao > input {
+  min-width: 0;
+}
