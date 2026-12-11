@@ -359,3 +359,15 @@ INSERT IGNORE INTO formas_pagamento (forma_pagamento, ativo) VALUES
 ('CARTÃO DE CRÉDITO', 1),
 ('BOLETO BANCÁRIO', 1),
 ('TRANSFERÊNCIA BANCÁRIA', 1);
+
+-- Usuários do login. As senhas são gravadas com hash (scrypt) pela API;
+-- ao iniciar com a tabela vazia, a API cria Admin, Gerente, Vendedor e Estoquista (senha 1234).
+CREATE TABLE IF NOT EXISTS usuarios (
+  id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+  usuario VARCHAR(50) NOT NULL UNIQUE,
+  nome VARCHAR(100) NULL,
+  senha_hash VARCHAR(200) NOT NULL,
+  perfil VARCHAR(20) NOT NULL DEFAULT 'Vendedor',
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  data_cadastro DATETIME NULL
+);

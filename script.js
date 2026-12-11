@@ -3,14 +3,12 @@ const API_URL = 'http://localhost:3002/api';
 const USAR_BANCO = true;
 
 const USUARIO_PADRAO = 'Admin';
-const SENHA_PADRAO = '1234';
 const STORAGE_LOGIN = 'sistema-venda-simples-logado';
 const STORAGE_PERFIL = 'sistema-venda-simples-perfil';
 
+// Abas liberadas para cada perfil. Os usuários e senhas ficam na tabela "usuarios" do banco.
 const USUARIOS_SISTEMA = [
   {
-    usuario: 'Admin',
-    senha: '1234',
     perfil: 'Admin',
     abas: [
       'dashboard',
@@ -30,12 +28,11 @@ const USUARIOS_SISTEMA = [
       'marcas',
       'formasPagamento',
       'condicoes',
-      'historico'
+      'historico',
+      'usuarios'
     ]
   },
   {
-    usuario: 'Gerente',
-    senha: '1234',
     perfil: 'Gerente',
     abas: [
       'dashboard', 
@@ -59,14 +56,10 @@ const USUARIOS_SISTEMA = [
     ]
   },
   {
-    usuario: 'Vendedor',
-    senha: '1234',
     perfil: 'Vendedor',
     abas: ['dashboard', 'venda', 'clientes', 'produtos', 'historico']
   },
   {
-    usuario: 'Estoquista',
-    senha: '1234',
     perfil: 'Estoquista',
     abas: ['dashboard', 'produtos', 'categorias']
   }
@@ -87,6 +80,7 @@ let formasPagamentoCadastro = [];
 let unidades = [];
 let parcelas = [];
 let categorias = [];
+let usuariosSistema = [];
 let dadosBancoCarregados = false;
 let carregandoDadosBanco = false;
 let carrinho = [];
@@ -301,7 +295,10 @@ async function apiPost(caminho, dados) {
   const resultado = await lerRespostaApi(resposta);
 
   if (!resposta.ok) {
-    throw new Error(resultado.erro || 'Erro ao salvar dados.');
+    const erro = new Error(resultado.erro || 'Erro ao salvar dados.');
+    erro.status = resposta.status;
+    erro.codigo = resultado.codigo;
+    throw erro;
   }
 
   return resultado;
@@ -398,32 +395,362 @@ function verificarLoginSalvo() {
   $('sistemaPrincipal')?.classList.add('oculto');
 }
 
-async function fazerLogin(event) {
-  event.preventDefault();
+/* =========================
+   TELA INICIAL: ENTRAR / CRIAR CONTA
+   ========================= */
 
-  const usuario = $('loginUsuario').value.trim();
-  const senha = $('loginSenha').value.trim();
-  const mensagem = $('loginMensagem');
-  const acesso = USUARIOS_SISTEMA.find(item => item.usuario === usuario && item.senha === senha);
+const MENSAGEM_SEM_API = 'Não foi possível conectar à API. Verifique se o backend está rodando.';
 
-  if (acesso) {
-    localStorage.setItem(STORAGE_LOGIN, 'true');
-    localStorage.setItem('usuarioLogado', acesso.usuario);
-    localStorage.setItem(STORAGE_PERFIL, acesso.perfil);
+function mensagemFalhaLogin(erro) {
+  if (erro instanceof TypeError) return MENSAGEM_SEM_API;
 
-    $('telaLogin').classList.add('oculto');
-    $('sistemaPrincipal').classList.remove('oculto');
-    mensagem.textContent = '';
+  // Rota inexistente: o Express responde com uma página HTML "Cannot POST ...".
+  if (/Cannot (POST|GET|PUT|DELETE)|<!DOCTYPE/i.test(erro.message)) {
+    return 'O backend em execução está desatualizado. Reinicie a API (Ctrl+C e npm start na pasta backend).';
+  }
 
-    atualizarBotoesPorPermissao();
-    await carregarDadosDoBanco(true);
-    navegarPara('dashboard');
+  return erro.message;
+}
 
-    mostrarMensagem(`Login realizado como ${acesso.perfil}.`, 'sucesso');
+// Mostra uma mensagem na tela de login. tipo: 'erro' ou 'sucesso'.
+// acao (opcional): { texto, aoClicar } cria um botão abaixo do texto.
+function mostrarMensagemLogin(idElemento, texto, tipo = 'erro', acao = null) {
+  const elemento = $(idElemento);
+  if (!elemento) return;
+
+  elemento.className = 'login-mensagem';
+  elemento.replaceChildren();
+  if (!texto) return;
+
+  // Reinicia a animação de entrada a cada nova mensagem.
+  void elemento.offsetWidth;
+  elemento.classList.add(tipo);
+  elemento.append(document.createTextNode(texto));
+
+  if (acao) {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'login-link';
+    botao.textContent = acao.texto;
+    botao.addEventListener('click', acao.aoClicar);
+    elemento.append(botao);
+  }
+}
+
+function limparMensagensLogin() {
+  ['loginMensagem', 'alterarSenhaMensagem', 'cadastroLoginMensagem']
+    .forEach(id => mostrarMensagemLogin(id, ''));
+  document.querySelectorAll('#telaLogin .input-obrigatorio-vazio')
+    .forEach(campo => campo.classList.remove('input-obrigatorio-vazio'));
+}
+
+// Marca os campos obrigatórios vazios do formulário; retorna true se todos estiverem preenchidos.
+function validarObrigatoriosLogin(form, idMensagem) {
+  const vazios = [...form.querySelectorAll('input[required], select[required]')].filter(campo => !campo.value.trim());
+  vazios.forEach(campo => campo.classList.add('input-obrigatorio-vazio'));
+
+  if (!vazios.length) return true;
+
+  mostrarMensagemLogin(idMensagem, 'Preencha os campos obrigatórios (*).');
+  vazios[0].focus();
+  return false;
+}
+
+function animarEntrada(elemento, direcao) {
+  elemento.classList.remove('entrar-direita', 'entrar-esquerda');
+  void elemento.offsetWidth;
+  elemento.classList.add(direcao === 'esquerda' ? 'entrar-esquerda' : 'entrar-direita');
+}
+
+// area: 'login' ou 'cadastro'. usuario (opcional) preenche o campo da área aberta.
+function trocarAreaLogin(area, usuario = '') {
+  const cadastro = area === 'cadastro';
+
+  limparMensagensLogin();
+
+  // A classe dispara o deslize do painel roxo (CSS); "inert" tira do teclado o formulário escondido.
+  $('loginContainer').classList.toggle('modo-cadastro', cadastro);
+  $('painelCadastro').inert = !cadastro;
+  $('painelLogin').inert = cadastro;
+
+  const focar = campo => campo.focus({ preventScroll: true });
+
+  if (cadastro) {
+    $('formCadastroLogin').reset();
+    atualizarCargoCadastroLogin();
+    $('cadastroLoginUsuario').value = usuario;
+    focar(usuario ? $('cadastroLoginNome') : $('cadastroLoginUsuario'));
+  } else {
+    mostrarFormularioSenha(false);
+    if (usuario) $('loginUsuario').value = usuario;
+    focar($('loginUsuario').value ? $('loginSenha') : $('loginUsuario'));
+  }
+}
+
+// Dentro da área de login, alterna entre "Entrar" e o formulário de senha.
+// modo: false (volta ao login), 'alterar' (sabe a senha atual) ou 'esqueci' (autorização de Admin).
+function mostrarFormularioSenha(modo) {
+  const formLogin = $('formLogin');
+  const formSenha = $('formAlterarSenha');
+  const abrir = Boolean(modo);
+  if (!abrir && formSenha.classList.contains('oculto')) return;
+
+  limparMensagensLogin();
+  formLogin.classList.toggle('oculto', abrir);
+  formSenha.classList.toggle('oculto', !abrir);
+  animarEntrada(abrir ? formSenha : formLogin, abrir ? 'direita' : 'esquerda');
+
+  if (!abrir) {
+    $('loginUsuario').focus();
     return;
   }
 
-  mensagem.textContent = 'Usuário ou senha incorretos.';
+  const esqueci = modo === 'esqueci';
+  formSenha.reset();
+  formSenha.dataset.modo = modo;
+
+  $('alterarSenhaTitulo').textContent = esqueci ? 'Esqueci minha senha' : 'Alterar senha';
+  $('alterarSenhaTexto').textContent = esqueci
+    ? 'Escolha uma nova senha. Um Admin precisa autorizar a troca.'
+    : 'Informe a senha atual e escolha uma nova';
+
+  // No "esqueci", some a senha atual e entra a autorização de Admin.
+  $('alterarSenhaAtualCampo').hidden = esqueci;
+  $('alterarSenhaAtual').required = !esqueci;
+  $('alterarSenhaAutorizacao').hidden = !esqueci;
+  $('alterarSenhaAdminUsuario').required = esqueci;
+  $('alterarSenhaAdminSenha').required = esqueci;
+
+  // Aproveita o usuário já digitado no login.
+  $('alterarSenhaUsuario').value = $('loginUsuario').value.trim();
+  const proximo = esqueci ? $('alterarSenhaNova') : $('alterarSenhaAtual');
+  ($('alterarSenhaUsuario').value ? proximo : $('alterarSenhaUsuario')).focus();
+}
+
+function aguardar(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function fazerLogin(event) {
+  event.preventDefault();
+  limparMensagensLogin();
+
+  const form = event.currentTarget;
+  if (!validarObrigatoriosLogin(form, 'loginMensagem')) return;
+
+  const usuario = $('loginUsuario').value.trim();
+  const senha = $('loginSenha').value;
+  const botao = form.querySelector('button[type="submit"]');
+  let acesso;
+
+  botao.disabled = true;
+  try {
+    acesso = await apiPost('/login', { usuario, senha });
+  } catch (erro) {
+    botao.disabled = false;
+
+    if (erro.codigo === 'USUARIO_NAO_CADASTRADO') {
+      mostrarMensagemLogin('loginMensagem',
+        `O usuário "${usuario}" não está cadastrado. Que tal criar uma conta?`, 'erro',
+        { texto: 'Ir para Criar conta →', aoClicar: () => trocarAreaLogin('cadastro', usuario) });
+      return;
+    }
+
+    mostrarMensagemLogin('loginMensagem', mensagemFalhaLogin(erro));
+    if (erro.status === 401) $('loginSenha').select();
+    return;
+  }
+
+  localStorage.setItem(STORAGE_LOGIN, 'true');
+  localStorage.setItem('usuarioLogado', acesso.usuario);
+  localStorage.setItem(STORAGE_PERFIL, acesso.perfil);
+
+  mostrarMensagemLogin('loginMensagem',
+    `Login realizado com sucesso! Bem-vindo(a), ${acesso.nome || acesso.usuario}.`, 'sucesso');
+
+  // Deixa a mensagem visível por um instante e anima a saída da tela de login.
+  await aguardar(900);
+  $('telaLogin').classList.add('saindo');
+  await aguardar(450);
+
+  $('telaLogin').classList.add('oculto');
+  $('telaLogin').classList.remove('saindo');
+  $('sistemaPrincipal').classList.remove('oculto');
+  form.reset();
+  limparMensagensLogin();
+  botao.disabled = false;
+
+  atualizarBotoesPorPermissao();
+  await carregarDadosDoBanco(false);
+  navegarPara('dashboard');
+
+  mostrarMensagem(`Login realizado com sucesso como ${acesso.perfil}.`, 'sucesso');
+}
+
+async function cadastrarUsuarioLogin(event) {
+  event.preventDefault();
+  limparMensagensLogin();
+
+  const form = event.currentTarget;
+  if (!validarObrigatoriosLogin(form, 'cadastroLoginMensagem')) return;
+
+  const usuario = $('cadastroLoginUsuario').value.trim();
+  const nome = $('cadastroLoginNome').value.trim();
+  const senha = $('cadastroLoginSenha').value;
+  const confirmacao = $('cadastroLoginConfirmacao').value;
+  const perfil = $('cadastroLoginPerfil').value;
+  const adminUsuario = $('cadastroLoginAdminUsuario').value.trim();
+  const adminSenha = $('cadastroLoginAdminSenha').value;
+
+  if (senha.length < 4) {
+    mostrarMensagemLogin('cadastroLoginMensagem', 'A senha precisa ter pelo menos 4 caracteres.');
+    $('cadastroLoginSenha').focus();
+    return;
+  }
+
+  if (senha !== confirmacao) {
+    mostrarMensagemLogin('cadastroLoginMensagem', 'A confirmação não confere com a senha.');
+    $('cadastroLoginConfirmacao').focus();
+    return;
+  }
+
+  const botao = form.querySelector('button[type="submit"]');
+  let resposta;
+  botao.disabled = true;
+  try {
+    resposta = await apiPost('/cadastro-login', { usuario, nome, senha, perfil, adminUsuario, adminSenha });
+  } catch (erro) {
+    if (erro.status === 409) {
+      mostrarMensagemLogin('cadastroLoginMensagem',
+        'Esse usuário já está cadastrado.', 'erro',
+        { texto: '← Entrar com esse usuário', aoClicar: () => trocarAreaLogin('login', usuario) });
+    } else {
+      mostrarMensagemLogin('cadastroLoginMensagem', mensagemFalhaLogin(erro));
+    }
+    return;
+  } finally {
+    botao.disabled = false;
+  }
+
+  mostrarMensagem('Cadastro realizado com sucesso.', 'sucesso');
+
+  // Volta para a área de login com o usuário preenchido e a confirmação visível.
+  trocarAreaLogin('login', usuario);
+
+  if (resposta.ativo) {
+    // Admin autorizado: entra direto, depois do deslize do painel.
+    $('loginSenha').value = senha;
+    mostrarMensagemLogin('loginMensagem', resposta.mensagem, 'sucesso');
+    await aguardar(800);
+    $('formLogin').requestSubmit();
+    return;
+  }
+
+  $('loginSenha').value = '';
+  mostrarMensagemLogin('loginMensagem', resposta.mensagem ||
+    'Cadastro realizado com sucesso! Aguarde um administrador liberar o seu acesso.', 'sucesso');
+}
+
+// Mostra/esconde a autorização de Admin conforme o cargo escolhido no cadastro.
+function atualizarCargoCadastroLogin() {
+  const ehAdmin = $('cadastroLoginPerfil').value === 'Admin';
+  const bloco = $('cadastroLoginAutorizacao');
+
+  bloco.hidden = !ehAdmin;
+  ['cadastroLoginAdminUsuario', 'cadastroLoginAdminSenha'].forEach(id => {
+    $(id).required = ehAdmin;
+    if (!ehAdmin) {
+      $(id).value = '';
+      $(id).classList.remove('input-obrigatorio-vazio');
+    }
+  });
+
+  $('cadastroLoginAjudaTexto').textContent = ehAdmin
+    ? 'com a autorização de um Admin, o acesso é liberado na hora.'
+    : 'a conta aguarda liberação de um administrador.';
+}
+
+async function alterarSenhaLogin(event) {
+  event.preventDefault();
+  limparMensagensLogin();
+
+  const form = event.currentTarget;
+  if (!validarObrigatoriosLogin(form, 'alterarSenhaMensagem')) return;
+
+  const esqueci = form.dataset.modo === 'esqueci';
+  const usuario = $('alterarSenhaUsuario').value.trim();
+  const senhaAtual = $('alterarSenhaAtual').value;
+  const novaSenha = $('alterarSenhaNova').value;
+  const confirmacao = $('alterarSenhaConfirmacao').value;
+
+  if (novaSenha.length < 4) {
+    mostrarMensagemLogin('alterarSenhaMensagem', 'A nova senha precisa ter pelo menos 4 caracteres.');
+    $('alterarSenhaNova').focus();
+    return;
+  }
+
+  if (novaSenha !== confirmacao) {
+    mostrarMensagemLogin('alterarSenhaMensagem', 'A confirmação não confere com a nova senha.');
+    $('alterarSenhaConfirmacao').focus();
+    return;
+  }
+
+  if (!esqueci && novaSenha === senhaAtual) {
+    mostrarMensagemLogin('alterarSenhaMensagem', 'A nova senha deve ser diferente da atual.');
+    $('alterarSenhaNova').focus();
+    return;
+  }
+
+  try {
+    if (esqueci) {
+      await apiPost('/redefinir-senha', {
+        usuario,
+        novaSenha,
+        adminUsuario: $('alterarSenhaAdminUsuario').value.trim(),
+        adminSenha: $('alterarSenhaAdminSenha').value
+      });
+    } else {
+      await apiPost('/alterar-senha', { usuario, senhaAtual, novaSenha });
+    }
+  } catch (erro) {
+    if (erro.codigo === 'USUARIO_NAO_CADASTRADO') {
+      mostrarMensagemLogin('alterarSenhaMensagem',
+        `O usuário "${usuario}" não está cadastrado.`, 'erro',
+        { texto: 'Ir para Criar conta →', aoClicar: () => trocarAreaLogin('cadastro', usuario) });
+      return;
+    }
+    mostrarMensagemLogin('alterarSenhaMensagem', mensagemFalhaLogin(erro));
+    return;
+  }
+
+  // Volta ao login com o usuário preenchido para entrar com a nova senha.
+  mostrarFormularioSenha(false);
+  $('loginUsuario').value = usuario;
+  $('loginSenha').value = '';
+  $('loginSenha').focus();
+  mostrarMensagemLogin('loginMensagem',
+    `Senha ${esqueci ? 'redefinida' : 'alterada'} com sucesso! Entre com a nova senha.`, 'sucesso');
+  mostrarMensagem(`Senha ${esqueci ? 'redefinida' : 'alterada'} com sucesso.`, 'sucesso');
+}
+
+function registrarEventosTelaLogin() {
+  $('formLogin')?.addEventListener('submit', fazerLogin);
+  $('formAlterarSenha')?.addEventListener('submit', alterarSenhaLogin);
+  $('formCadastroLogin')?.addEventListener('submit', cadastrarUsuarioLogin);
+
+  // Botões do painel roxo e links do celular: data-ir-para="login" ou "cadastro".
+  document.querySelectorAll('#telaLogin [data-ir-para]').forEach(botao => {
+    botao.addEventListener('click', () => trocarAreaLogin(botao.dataset.irPara));
+  });
+  $('cadastroLoginPerfil')?.addEventListener('change', atualizarCargoCadastroLogin);
+  $('btnAbrirAlterarSenha')?.addEventListener('click', () => mostrarFormularioSenha('alterar'));
+  $('btnAbrirEsqueciSenha')?.addEventListener('click', () => mostrarFormularioSenha('esqueci'));
+  $('btnVoltarLogin')?.addEventListener('click', () => mostrarFormularioSenha(false));
+
+  // Remove o destaque de campo obrigatório assim que o usuário digita.
+  $('telaLogin')?.addEventListener('input', event => {
+    if (event.target.value.trim()) event.target.classList.remove('input-obrigatorio-vazio');
+  });
 }
 
 function sairDoSistema() {
@@ -446,6 +773,7 @@ function sairDoSistema() {
 
   if (telaLogin) {
     telaLogin.classList.remove('oculto');
+    trocarAreaLogin('login');
   }
 
   mostrarMensagem('Você saiu do sistema.', 'sucesso');
@@ -515,6 +843,7 @@ async function navegarPara(tela) {
 
 
   if (tela === 'historico') recarregarHistorico();
+  if (tela === 'usuarios') carregarUsuarios();
 
   if (['compras', 'transportadores', 'veiculos'].includes(tela)) {
     atualizarDatasCompra();
@@ -1172,6 +1501,12 @@ const CAMPOS_OBRIGATORIOS_CADASTROS = {
       id: 'condicaoAtivoCadastro',
       nome: 'Ativo'
     }
+  ],
+
+  usuario: [
+    { id: 'usuarioLoginCadastro', nome: 'Usuário' },
+    { id: 'usuarioPerfilCadastro', nome: 'Perfil' },
+    { id: 'usuarioAtivoCadastro', nome: 'Ativo' }
   ]
 };
 
@@ -3283,7 +3618,8 @@ function fecharFormularioAbertoComEsc(event) {
     'formaPagamento',
     'condicao',
     'unidade',
-    'parcela'
+    'parcela',
+    'usuario'
   ].forEach(tipo => {
     fecharFormularioCadastro(tipo);
   });
@@ -3600,7 +3936,8 @@ function mapaFormulariosCadastro() {
     formaPagamento: 'formCardFormaPagamento',
     condicao: 'formCardCondicao',
     unidade: 'formCardUnidade',
-    parcela: 'formCardParcela'
+    parcela: 'formCardParcela',
+    usuario: 'formCardUsuario'
   };
 }
 
@@ -4688,13 +5025,173 @@ function editarCondicaoPagamento(codigo) {
 }
 
 /* =========================
+   USUÁRIOS DO SISTEMA
+   ========================= */
+
+async function carregarUsuarios() {
+  try {
+    usuariosSistema = await apiGet('/usuarios');
+  } catch (erro) {
+    console.error(erro);
+    mostrarMensagem(mensagemErroApi(erro, 'carregar usuários'), 'erro');
+  }
+  recarregarUsuarios();
+}
+
+function recarregarUsuarios() {
+  const tabela = $('usuariosCadastroTabela');
+  if (!tabela) return;
+
+  if (!usuariosSistema.length) {
+    tabela.innerHTML = '<tr><td colspan="6">Nenhum usuário cadastrado.</td></tr>';
+    return;
+  }
+
+  tabela.innerHTML = ordenarPorCodigo(usuariosSistema).map((u, indice) => `
+    <tr>
+      <td>${indice + 1}</td>
+      <td>${escaparTextoCadastro(u.usuario)}</td>
+      <td>${escaparTextoCadastro(u.nome || '-')}</td>
+      <td>${escaparTextoCadastro(u.perfil)}</td>
+      <td>${u.ativo ? 'Sim' : '<span class="status-pendente">Aguardando liberação</span>'}</td>
+      <td>
+        ${u.ativo ? '' : `<button class="btn btn-verde btn-pequeno" onclick="liberarUsuario(${Number(u.codigo)})">Liberar</button>`}
+        <button class="btn btn-azul btn-pequeno" onclick="editarUsuario(${Number(u.codigo)})">Editar</button>
+        <button class="btn btn-vermelho btn-pequeno" onclick="excluirUsuario(${Number(u.codigo)})">Excluir</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function limparFormularioUsuario() {
+  $('formUsuario')?.reset();
+  $('usuarioCodigoCadastro').value = '';
+  $('usuarioSenhaCadastro').placeholder = 'Mínimo 4 caracteres';
+  limparErrosObrigatorios();
+  atualizarSelectsAnimados();
+}
+
+function editarUsuario(codigo) {
+  const u = usuariosSistema.find(item => Number(item.codigo) === Number(codigo));
+  if (!u) return;
+
+  limparFormularioUsuario();
+  $('usuarioCodigoCadastro').value = u.codigo;
+  $('usuarioLoginCadastro').value = u.usuario || '';
+  $('usuarioNomeCadastro').value = u.nome || '';
+  $('usuarioPerfilCadastro').value = u.perfil || '';
+  $('usuarioAtivoCadastro').value = u.ativo ? 'true' : 'false';
+  $('usuarioSenhaCadastro').placeholder = 'Deixe em branco para manter a atual';
+
+  abrirFormularioCadastro('usuario');
+}
+
+async function salvarUsuario(event) {
+  event.preventDefault();
+
+  const codigo = Number($('usuarioCodigoCadastro').value) || 0;
+  const senha = $('usuarioSenhaCadastro').value;
+  const confirmacao = $('usuarioSenhaConfirmacao').value;
+  const campos = [...CAMPOS_OBRIGATORIOS_CADASTROS.usuario];
+
+  // A senha só é obrigatória no cadastro novo; na edição, vazia mantém a atual.
+  if (!codigo) campos.push({ id: 'usuarioSenhaCadastro', nome: 'Senha' });
+
+  if (!validarCamposObrigatorios(campos)) return;
+
+  if (senha && senha.length < 4) {
+    mostrarMensagem('A senha precisa ter pelo menos 4 caracteres.', 'aviso');
+    return;
+  }
+
+  if (senha !== confirmacao) {
+    mostrarMensagem('A confirmação da senha não confere.', 'aviso');
+    $('usuarioSenhaConfirmacao').focus();
+    return;
+  }
+
+  const dados = {
+    usuario: $('usuarioLoginCadastro').value.trim(),
+    nome: $('usuarioNomeCadastro').value.trim(),
+    perfil: $('usuarioPerfilCadastro').value,
+    ativo: $('usuarioAtivoCadastro').value === 'true',
+    senha
+  };
+
+  try {
+    if (codigo) await apiPut(`/usuarios/${codigo}`, dados);
+    else await apiPost('/usuarios', dados);
+
+    // Mantém a sessão coerente se o usuário logado alterou o próprio cadastro.
+    const anterior = usuariosSistema.find(u => Number(u.codigo) === codigo);
+    if (anterior && anterior.usuario.toLowerCase() === usuarioLogado().toLowerCase()) {
+      localStorage.setItem('usuarioLogado', dados.usuario);
+      localStorage.setItem(STORAGE_PERFIL, dados.perfil);
+      atualizarBotoesPorPermissao();
+    }
+
+    limparFormularioUsuario();
+    fecharFormularioCadastro('usuario');
+    await carregarUsuarios();
+    mostrarMensagem('Usuário salvo com sucesso.', 'sucesso');
+
+    if (!usuarioPodeAcessar('usuarios')) navegarPara('dashboard');
+  } catch (erro) {
+    console.error(erro);
+    mostrarMensagem(mensagemErroApi(erro, 'salvar usuário'), 'erro');
+  }
+}
+
+async function liberarUsuario(codigo) {
+  const u = usuariosSistema.find(item => Number(item.codigo) === Number(codigo));
+  if (!u) return;
+
+  if (!confirm(`Liberar o acesso de "${u.usuario}" como ${u.perfil}?`)) return;
+
+  try {
+    // Senha vazia mantém a atual.
+    await apiPut(`/usuarios/${codigo}`, { usuario: u.usuario, nome: u.nome || '', perfil: u.perfil, ativo: true, senha: '' });
+    await carregarUsuarios();
+    mostrarMensagem(`Acesso de ${u.usuario} liberado com sucesso.`, 'sucesso');
+  } catch (erro) {
+    console.error(erro);
+    mostrarMensagem(mensagemErroApi(erro, 'liberar usuário'), 'erro');
+  }
+}
+
+async function excluirUsuario(codigo) {
+  const u = usuariosSistema.find(item => Number(item.codigo) === Number(codigo));
+
+  if (!u) {
+    mostrarMensagem('Usuário não encontrado.', 'aviso');
+    return;
+  }
+
+  if (u.usuario.toLowerCase() === usuarioLogado().toLowerCase()) {
+    mostrarMensagem('Você não pode excluir o usuário que está logado.', 'aviso');
+    return;
+  }
+
+  if (!confirm(`Deseja realmente excluir o usuário "${u.usuario}"?`)) return;
+
+  try {
+    await apiDelete(`/usuarios/${codigo}`);
+    await carregarUsuarios();
+    mostrarMensagem('Usuário excluído com sucesso.', 'sucesso');
+  } catch (erro) {
+    console.error(erro);
+    mostrarMensagem(mensagemErroApi(erro, 'excluir usuário'), 'erro');
+  }
+}
+
+/* =========================
    EVENTOS
    ========================= */
 
 function registrarEventos() {
   btnTema?.addEventListener('click', alterarTema);
 
-  $('formLogin')?.addEventListener('submit', fazerLogin);
+  registrarEventosTelaLogin();
 
   $('btnAtualizarDashboard')?.addEventListener('click', async () => {
     await carregarDadosDoBanco(true);
@@ -4812,6 +5309,19 @@ function registrarEventos() {
   $('btnCancelarCidade')?.addEventListener('click', () => {
     limparLocalidades();
     fecharFormularioCadastro('cidade');
+  });
+
+  $('formUsuario')?.addEventListener('submit', salvarUsuario);
+
+  $('btnNovoUsuario')?.addEventListener('click', () => {
+    limparFormularioUsuario();
+    abrirFormularioCadastro('usuario');
+    $('usuarioLoginCadastro')?.focus();
+  });
+
+  $('btnCancelarUsuario')?.addEventListener('click', () => {
+    limparFormularioUsuario();
+    fecharFormularioCadastro('usuario');
   });
 
   $('btnNovoCargo')?.addEventListener('click', () => {
@@ -5101,6 +5611,10 @@ window.excluirMarca = excluirMarca;
 
 window.editarFormaPagamento = editarFormaPagamento;
 window.excluirFormaPagamento = excluirFormaPagamento;
+
+window.editarUsuario = editarUsuario;
+window.liberarUsuario = liberarUsuario;
+window.excluirUsuario = excluirUsuario;
 
 window.fecharBloqueioPermissao = fecharBloqueioPermissao;
 window.limparHistorico = limparHistorico;

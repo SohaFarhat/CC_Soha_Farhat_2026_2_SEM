@@ -170,3 +170,15 @@ SET @sql_fk_compra_veiculo = IF(
 PREPARE stmt FROM @sql_fk_compra_veiculo;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
+
+-- Usuários do login. As senhas são gravadas com hash (scrypt) pela API;
+-- ao iniciar com a tabela vazia, a API cria Admin, Gerente, Vendedor e Estoquista (senha 1234).
+CREATE TABLE IF NOT EXISTS usuarios (
+  id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+  usuario VARCHAR(50) NOT NULL UNIQUE,
+  nome VARCHAR(100) NULL,
+  senha_hash VARCHAR(200) NOT NULL,
+  perfil VARCHAR(20) NOT NULL DEFAULT 'Vendedor',
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  data_cadastro DATETIME NULL
+);

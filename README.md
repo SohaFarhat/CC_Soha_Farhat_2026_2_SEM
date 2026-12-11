@@ -14,6 +14,7 @@ Sistema de gerenciamento de vendas desenvolvido com HTML, CSS, JavaScript e Node
 - **Localização** — países, estados e cidades com código IBGE
 - **Dashboard** — resumo de vendas e métricas de estoque
 - **Histórico** — visualização e limpeza do histórico de vendas
+- **Usuários** — cadastro de logins com perfil (Admin, Gerente, Vendedor, Estoquista), senha com hash e ativação/inativação (somente Admin)
 
 ---
 
@@ -131,6 +132,13 @@ Base URL: `http://localhost:3002/api`
 | GET    | `/api/vendas`                 | Lista vendas com itens       |
 | POST   | `/api/vendas`                 | Registra nova venda          |
 | DELETE | `/api/historico`              | Limpa histórico de vendas    |
+| POST   | `/api/login`                  | Autentica usuário e senha    |
+| POST   | `/api/alterar-senha`          | Troca a senha (exige a atual) |
+| POST   | `/api/cadastro-login`         | Cria conta pela tela de login (inativa, perfil Vendedor) |
+| GET    | `/api/usuarios`               | Lista usuários               |
+| POST   | `/api/usuarios`               | Cadastra usuário             |
+| PUT    | `/api/usuarios/:codigo`       | Atualiza usuário (senha opcional) |
+| DELETE | `/api/usuarios/:codigo`       | Remove usuário               |
 
 > Os mesmos padrões GET/POST/PUT/DELETE se aplicam a: `fornecedores`, `funcionarios`, `categorias`, `cargos`, `condicoes_pagamento`, `paises`, `estados`, `cidades`.
 
@@ -152,12 +160,16 @@ Base URL: `http://localhost:3002/api`
 | `funcionarios`       | Funcionários                     |
 | `vendas`             | Cabeçalho das vendas             |
 | `venda_itens`        | Itens de cada venda              |
+| `usuarios`           | Logins, perfis e senhas (hash)   |
 
 ---
 
 ## Segurança
 
-> **Atenção:** O sistema de login atual é do lado do cliente (frontend), adequado apenas para demonstração.  
+> **Login:** usuários e senhas ficam na tabela `usuarios` (senha com hash scrypt). Na primeira inicialização a API cria Admin, Gerente, Vendedor e Estoquista com senha `1234` — troque essas senhas pelo link **Alterar senha** da tela de login (ou na aba **Configurações › Usuários**).  
+> **Tela inicial:** abas **Entrar** e **Criar conta**. Se o usuário digitado não existir, o login sugere ir para Criar conta.  
+> **Criar conta:** contas criadas pela tela de login nascem inativas, com perfil Vendedor; um Admin precisa ativá-las (e ajustar o perfil) na aba **Usuários**.  
+> **Atenção:** a API ainda não exige token nas demais rotas; o controle de abas por perfil é feito no frontend.  
 > Para uso em produção, implemente autenticação no backend com JWT ou sessões seguras.
 
 ---

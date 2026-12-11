@@ -10,30 +10,172 @@
 </head>
 <body>
   <section id="telaLogin" class="tela-login">
-    <div class="login-card">
-      <span class="marca-simbolo" aria-hidden="true">SF</span>
-      <h1>SohaFlux</h1>
-      <p>Entre para acessar compras, vendas e estoque.</p>
+    <div id="loginContainer" class="login-card login-container">
 
-      <form id="formLogin">
-        <div>
-          <label for="loginUsuario">Usuário:</label>
-          <input id="loginUsuario" type="text" placeholder="Digite o usuário" required />
+      <!-- ÁREA CRIAR CONTA (fica à direita quando ativa) -->
+      <div id="painelCadastro" class="login-form-box form-cadastro" inert>
+        <form id="formCadastroLogin" autocomplete="off" novalidate>
+          <h2 class="login-titulo">Criar conta</h2>
+          <p class="login-texto">Preencha seus dados para solicitar acesso</p>
+
+          <div class="login-duas-colunas">
+            <div>
+              <label for="cadastroLoginUsuario">Usuário: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+              <input id="cadastroLoginUsuario" type="text" placeholder="Escolha um usuário" maxlength="50" autocomplete="username" required />
+            </div>
+            <div>
+              <label for="cadastroLoginPerfil">Cargo: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+              <select id="cadastroLoginPerfil" class="login-select" required>
+                <option value="">Selecionar</option>
+                <option value="Vendedor">Vendedor</option>
+                <option value="Estoquista">Estoquista</option>
+                <option value="Gerente">Gerente</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="cadastroLoginNome">Nome: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+            <input id="cadastroLoginNome" type="text" placeholder="Seu nome completo" maxlength="100" autocomplete="name" required />
+          </div>
+
+          <div class="login-duas-colunas">
+            <div>
+              <label for="cadastroLoginSenha">Senha: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+              <input id="cadastroLoginSenha" type="password" placeholder="Mín. 4 caracteres" autocomplete="new-password" maxlength="100" required />
+            </div>
+            <div>
+              <label for="cadastroLoginConfirmacao">Confirmar: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+              <input id="cadastroLoginConfirmacao" type="password" placeholder="Repita a senha" autocomplete="new-password" maxlength="100" required />
+            </div>
+          </div>
+
+          <fieldset id="cadastroLoginAutorizacao" class="login-autorizacao" hidden>
+            <legend>Autorização de um Admin existente</legend>
+            <div class="login-duas-colunas">
+              <div>
+                <label for="cadastroLoginAdminUsuario">Usuário Admin: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+                <input id="cadastroLoginAdminUsuario" type="text" placeholder="Ex.: Admin" autocomplete="off" />
+              </div>
+              <div>
+                <label for="cadastroLoginAdminSenha">Senha do Admin: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+                <input id="cadastroLoginAdminSenha" type="password" placeholder="Senha do Admin" autocomplete="off" />
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="cadastroLoginMensagem" class="login-mensagem" role="status" aria-live="polite"></div>
+
+          <button class="btn btn-azul login-btn" type="submit">Cadastrar</button>
+
+          <p id="cadastroLoginAjuda" class="login-ajuda">
+            <span class="campo-obrigatorio" aria-hidden="true">*</span> Campos obrigatórios ·
+            <span id="cadastroLoginAjudaTexto">a conta aguarda liberação de um administrador.</span>
+          </p>
+
+          <button class="login-link login-trocar-mobile" type="button" data-ir-para="login">Já tem conta? Entrar</button>
+        </form>
+      </div>
+
+      <!-- ÁREA ENTRAR (fica à esquerda) -->
+      <div id="painelLogin" class="login-form-box form-entrar">
+        <form id="formLogin" novalidate>
+          <h2 class="login-titulo">Entrar</h2>
+          <p class="login-texto">Use seu usuário e senha do SohaFlux</p>
+
+          <div>
+            <label for="loginUsuario">Usuário: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+            <input id="loginUsuario" type="text" placeholder="Digite o usuário" autocomplete="username" required />
+          </div>
+
+          <div>
+            <label for="loginSenha">Senha: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+            <input id="loginSenha" type="password" placeholder="Digite a senha" autocomplete="current-password" required />
+          </div>
+
+          <div class="login-links">
+            <button id="btnAbrirEsqueciSenha" class="login-link" type="button">Esqueci minha senha</button>
+            <button id="btnAbrirAlterarSenha" class="login-link" type="button">Alterar senha</button>
+          </div>
+
+          <div id="loginMensagem" class="login-mensagem" role="status" aria-live="polite"></div>
+
+          <button class="btn btn-azul login-btn" type="submit">Entrar</button>
+
+          <p class="login-ajuda">
+            <span class="campo-obrigatorio" aria-hidden="true">*</span> Campos obrigatórios ·
+            acesso inicial: Admin / 1234
+          </p>
+
+          <button class="login-link login-trocar-mobile" type="button" data-ir-para="cadastro">Não tem conta? Criar conta</button>
+        </form>
+
+        <form id="formAlterarSenha" class="oculto" autocomplete="off" novalidate>
+          <h2 id="alterarSenhaTitulo" class="login-titulo">Alterar senha</h2>
+          <p id="alterarSenhaTexto" class="login-texto">Informe a senha atual e escolha uma nova</p>
+
+          <div>
+            <label for="alterarSenhaUsuario">Usuário: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+            <input id="alterarSenhaUsuario" type="text" placeholder="Digite o usuário" autocomplete="username" required />
+          </div>
+
+          <div id="alterarSenhaAtualCampo">
+            <label for="alterarSenhaAtual">Senha atual: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+            <input id="alterarSenhaAtual" type="password" placeholder="Digite a senha atual" autocomplete="current-password" required />
+          </div>
+
+          <div class="login-duas-colunas">
+            <div>
+              <label for="alterarSenhaNova">Nova senha: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+              <input id="alterarSenhaNova" type="password" placeholder="Mín. 4 caracteres" autocomplete="new-password" maxlength="100" required />
+            </div>
+            <div>
+              <label for="alterarSenhaConfirmacao">Confirmar: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+              <input id="alterarSenhaConfirmacao" type="password" placeholder="Repita a senha" autocomplete="new-password" maxlength="100" required />
+            </div>
+          </div>
+
+          <fieldset id="alterarSenhaAutorizacao" class="login-autorizacao" hidden>
+            <legend>Autorização de um Admin</legend>
+            <div class="login-duas-colunas">
+              <div>
+                <label for="alterarSenhaAdminUsuario">Usuário Admin: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+                <input id="alterarSenhaAdminUsuario" type="text" placeholder="Ex.: Admin" autocomplete="off" />
+              </div>
+              <div>
+                <label for="alterarSenhaAdminSenha">Senha do Admin: <span class="campo-obrigatorio" aria-hidden="true">*</span></label>
+                <input id="alterarSenhaAdminSenha" type="password" placeholder="Senha do Admin" autocomplete="off" />
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="alterarSenhaMensagem" class="login-mensagem" role="status" aria-live="polite"></div>
+
+          <button class="btn btn-azul login-btn" type="submit">Salvar nova senha</button>
+
+          <button id="btnVoltarLogin" class="login-link" type="button">← Voltar para o login</button>
+        </form>
+      </div>
+
+      <!-- PAINEL ROXO QUE DESLIZA -->
+      <div class="login-overlay-container">
+        <div class="login-overlay">
+          <div class="login-overlay-painel login-overlay-esquerda">
+            <span class="marca-simbolo" aria-hidden="true">SF</span>
+            <h2>Bem-vindo de volta!</h2>
+            <p>Já tem uma conta? Entre com seu usuário e senha para acessar o sistema.</p>
+            <button id="btnIrEntrar" class="login-btn-contorno" type="button" data-ir-para="login">Entrar</button>
+          </div>
+
+          <div class="login-overlay-painel login-overlay-direita">
+            <span class="marca-simbolo" aria-hidden="true">SF</span>
+            <h2>Olá, seja bem-vindo!</h2>
+            <p>Ainda não tem acesso ao SohaFlux? Cadastre-se para usar compras, vendas e estoque.</p>
+            <button id="btnIrCadastro" class="login-btn-contorno" type="button" data-ir-para="cadastro">Criar conta</button>
+          </div>
         </div>
-
-        <div>
-          <label for="loginSenha">Senha:</label>
-          <input id="loginSenha" type="password" placeholder="Digite a senha" required />
-        </div>
-
-        <button class="btn btn-azul login-btn" type="submit">Entrar</button>
-
-        <p id="loginMensagem" class="login-mensagem"></p>
-
-        <p class="login-ajuda">
-          Usuários: Admin, Gerente, Vendedor ou Estoquista | Senha: 1234
-        </p>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -96,6 +238,7 @@
             <button class="menu-btn" type="button" data-tela="paises"><span aria-hidden="true">🌎</span> Países</button>
             <button class="menu-btn" type="button" data-tela="estados"><span aria-hidden="true">🗺️</span> Estados</button>
             <button class="menu-btn" type="button" data-tela="cidades"><span aria-hidden="true">🏙️</span> Cidades</button>
+            <button class="menu-btn" type="button" data-tela="usuarios"><span aria-hidden="true">🔑</span> Usuários</button>
           </details>
         </nav>
       </div>
@@ -1265,6 +1408,94 @@
               <div class="acoes-form">
                 <button class="btn btn-verde" type="submit">Salvar Cidade</button>
                 <button class="btn btn-azul" type="button" id="btnCancelarCidade">Cancelar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- USUÁRIOS -->
+      <!-- ========================= -->
+      <section id="telaUsuarios" class="tela">
+        <div class="cadastros-grid">
+          <section class="card cadastro-consulta-card" id="consultaUsuarios">
+            <div class="cadastro-topo">
+              <h2>Consulta de Usuários</h2>
+
+              <div class="cadastro-topo-acoes">
+                <button class="btn btn-verde" type="button" id="btnNovoUsuario">
+                  Novo Usuário
+                </button>
+              </div>
+            </div>
+
+            <div class="tabela-wrapper tabela-cadastro">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cód.</th>
+                    <th>Usuário</th>
+                    <th>Nome</th>
+                    <th>Perfil</th>
+                    <th>Ativo</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="usuariosCadastroTabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card cadastro-form-card oculto" id="formCardUsuario">
+            <h2>Cadastro de Usuários</h2>
+
+            <form id="formUsuario" class="form-grid" autocomplete="off">
+              <input type="hidden" id="usuarioCodigoCadastro" />
+
+              <div>
+                <label for="usuarioLoginCadastro">Usuário (login):</label>
+                <input id="usuarioLoginCadastro" type="text" maxlength="50" placeholder="Ex.: MARIA" autocomplete="off" />
+              </div>
+
+              <div>
+                <label for="usuarioNomeCadastro">Nome:</label>
+                <input id="usuarioNomeCadastro" type="text" maxlength="100" placeholder="Nome completo" />
+              </div>
+
+              <div>
+                <label for="usuarioPerfilCadastro">Perfil:</label>
+                <select id="usuarioPerfilCadastro">
+                  <option value="">Selecionar</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Gerente">Gerente</option>
+                  <option value="Vendedor">Vendedor</option>
+                  <option value="Estoquista">Estoquista</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="usuarioAtivoCadastro">Ativo:</label>
+                <select id="usuarioAtivoCadastro">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="usuarioSenhaCadastro">Senha:</label>
+                <input id="usuarioSenhaCadastro" type="password" maxlength="100" autocomplete="new-password"
+                       placeholder="Mínimo 4 caracteres" />
+              </div>
+
+              <div>
+                <label for="usuarioSenhaConfirmacao">Confirmar senha:</label>
+                <input id="usuarioSenhaConfirmacao" type="password" maxlength="100" autocomplete="new-password" />
+              </div>
+
+              <div class="acoes-form">
+                <button class="btn btn-verde" type="submit">Salvar Usuário</button>
+                <button class="btn btn-azul" type="button" id="btnCancelarUsuario">Cancelar</button>
               </div>
             </form>
           </section>

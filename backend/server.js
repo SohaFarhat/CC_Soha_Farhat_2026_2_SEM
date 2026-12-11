@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const mysql = require('mysql2/promise');
+const crypto = require('crypto');
 const calcularValoresVenda = require('../calculo-venda');
 
 const app = express();
@@ -2451,6 +2452,318 @@ app.post('/api/compras', async (req, res) => {
   }
 });
 
+/* =========================
+   USUÁRIOS E LOGIN
+   ========================= */
+
+const PERFIS_USUARIO = ['Admin', 'Gerente', 'Vendedor', 'Estoquista'];
+
+function gerarHashSenha(senha) {
+  const sal = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(String(senha), sal, 64).toString('hex');
+  return `${sal}:${hash}`;
+}
+
+function senhaConfere(senha, senhaHash) {
+  const [sal, hash] = String(senhaHash || '').split(':');
+  if (!sal || !hash) return false;
+  const esperado = Buffer.from(hash, 'hex');
+  const calculado = crypto.scryptSync(String(senha), sal, esperado.length);
+  return esperado.length === calculado.length && crypto.timingSafeEqual(esperado, calculado);
+}
+
+function normalizarPerfil(perfil) {
+  return PERFIS_USUARIO.find(p => p.toLowerCase() === String(perfil || '').trim().toLowerCase()) || null;
+}
+
+function validarUsuario(dados, exigirSenha) {
+  const usuario = String(dados.usuario || '').trim();
+  const senha = String(dados.senha || '');
+  if (!usuario) return 'Informe o usuário.';
+  if (usuario.length > 50) return 'O usuário pode ter no máximo 50 caracteres.';
+  if (!normalizarPerfil(dados.perfil)) return 'Selecione um perfil válido.';
+  if (exigirSenha || senha) {
+    if (senha.length < 4) return 'A senha precisa ter pelo menos 4 caracteres.';
+    if (senha.length > 100) return 'A senha pode ter no máximo 100 caracteres.';
+  }
+  return null;
+}
+
+async function contarAdminsAtivos(ignorarId) {
+  const [[linha]] = await pool.query(
+    `SELECT COUNT(*) AS total FROM usuarios
+     WHERE perfil = 'Admin' AND ativo = 1 AND id_usuario <> ?`,
+    [Number(ignorarId) || 0]
+  );
+  return Number(linha.total);
+}
+
+app.post('/api/login', async (req, res) => {
+  const usuario = String(req.body?.usuario || '').trim();
+  const senha = String(req.body?.senha || '');
+  if (!usuario || !senha) return res.status(400).json({ erro: 'Informe usuário e senha.' });
+
+  try {
+    const [linhas] = await pool.query(
+      'SELECT id_usuario, usuario, nome, senha_hash, perfil, ativo FROM usuarios WHERE LOWER(usuario) = LOWER(?)',
+      [usuario]
+    );
+    const encontrado = linhas[0];
+
+    // O código permite à tela de login sugerir a área de cadastro.
+    if (!encontrado) {
+      return res.status(404).json({ erro: 'Usuário não cadastrado.', codigo: 'USUARIO_NAO_CADASTRADO' });
+    }
+    if (!senhaConfere(senha, encontrado.senha_hash)) {
+      return res.status(401).json({ erro: 'Senha incorreta.' });
+    }
+    if (!encontrado.ativo) {
+      return res.status(403).json({ erro: 'Usuário inativo ou aguardando liberação. Procure um administrador.' });
+    }
+
+    res.json({
+      codigo: encontrado.id_usuario,
+      usuario: encontrado.usuario,
+      nome: encontrado.nome,
+      perfil: encontrado.perfil
+    });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+// Confere se usuário/senha pertencem a um Admin ativo (autorização na tela de login).
+async function adminAutorizado(usuario, senha) {
+  if (!String(usuario || '').trim() || !senha) return false;
+  const [admins] = await pool.query(
+    `SELECT senha_hash FROM usuarios
+     WHERE LOWER(usuario) = LOWER(?) AND perfil = 'Admin' AND ativo = 1`,
+    [String(usuario).trim()]
+  );
+  return admins.length > 0 && senhaConfere(senha, admins[0].senha_hash);
+}
+
+// Cadastro feito pela tela de login. A pessoa escolhe o cargo (perfil):
+// - Admin: precisa da confirmação de um Admin ativo; a conta já nasce liberada.
+// - Demais perfis: a conta nasce inativa e aguarda um Admin liberar na aba Usuários.
+app.post('/api/cadastro-login', async (req, res) => {
+  const dados = req.body || {};
+  const erroValidacao = validarUsuario(dados, true);
+  if (erroValidacao) return res.status(400).json({ erro: erroValidacao });
+
+  const usuario = String(dados.usuario).trim();
+  const perfil = normalizarPerfil(dados.perfil);
+  const ehAdmin = perfil === 'Admin';
+
+  try {
+    const [existentes] = await pool.query(
+      'SELECT id_usuario FROM usuarios WHERE LOWER(usuario) = LOWER(?)', [usuario]
+    );
+    if (existentes.length) return res.status(409).json({ erro: 'Já existe um usuário com esse login.' });
+
+    if (ehAdmin) {
+      const adminUsuario = String(dados.adminUsuario || '').trim();
+      const adminSenha = String(dados.adminSenha || '');
+      if (!adminUsuario || !adminSenha) {
+        return res.status(400).json({ erro: 'Para criar um Admin, informe usuário e senha de um Admin existente.' });
+      }
+
+      if (!await adminAutorizado(adminUsuario, adminSenha)) {
+        return res.status(403).json({ erro: 'Autorização de Admin inválida. Confira o usuário e a senha do Admin.' });
+      }
+    }
+
+    await pool.query(
+      'INSERT INTO usuarios (usuario, nome, senha_hash, perfil, ativo, data_cadastro) VALUES (?, ?, ?, ?, ?, NOW())',
+      [usuario, toNull(dados.nome), gerarHashSenha(dados.senha), perfil, ehAdmin ? 1 : 0]
+    );
+
+    res.status(201).json({
+      ativo: ehAdmin,
+      perfil,
+      mensagem: ehAdmin
+        ? 'Cadastro realizado com sucesso! Acesso de Admin liberado.'
+        : 'Cadastro realizado com sucesso! Aguarde um administrador liberar o seu acesso.'
+    });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+// "Esqueci minha senha": sem a senha atual, a troca exige a autorização de um Admin ativo.
+app.post('/api/redefinir-senha', async (req, res) => {
+  const usuario = String(req.body?.usuario || '').trim();
+  const novaSenha = String(req.body?.novaSenha || '');
+
+  if (!usuario || !novaSenha) return res.status(400).json({ erro: 'Informe usuário e nova senha.' });
+  if (novaSenha.length < 4) return res.status(400).json({ erro: 'A nova senha precisa ter pelo menos 4 caracteres.' });
+  if (novaSenha.length > 100) return res.status(400).json({ erro: 'A nova senha pode ter no máximo 100 caracteres.' });
+
+  try {
+    if (!await adminAutorizado(req.body?.adminUsuario, String(req.body?.adminSenha || ''))) {
+      return res.status(403).json({ erro: 'Autorização de Admin inválida. Confira o usuário e a senha do Admin.' });
+    }
+
+    const [resultado] = await pool.query(
+      'UPDATE usuarios SET senha_hash = ? WHERE LOWER(usuario) = LOWER(?)',
+      [gerarHashSenha(novaSenha), usuario]
+    );
+    if (!resultado.affectedRows) {
+      return res.status(404).json({ erro: 'Usuário não cadastrado.', codigo: 'USUARIO_NAO_CADASTRADO' });
+    }
+    res.json({ mensagem: 'Senha redefinida com sucesso.' });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+// Troca de senha feita pela tela de login: exige a senha atual do próprio usuário.
+app.post('/api/alterar-senha', async (req, res) => {
+  const usuario = String(req.body?.usuario || '').trim();
+  const senhaAtual = String(req.body?.senhaAtual || '');
+  const novaSenha = String(req.body?.novaSenha || '');
+
+  if (!usuario || !senhaAtual || !novaSenha) {
+    return res.status(400).json({ erro: 'Informe usuário, senha atual e nova senha.' });
+  }
+  if (novaSenha.length < 4) return res.status(400).json({ erro: 'A nova senha precisa ter pelo menos 4 caracteres.' });
+  if (novaSenha.length > 100) return res.status(400).json({ erro: 'A nova senha pode ter no máximo 100 caracteres.' });
+  if (novaSenha === senhaAtual) return res.status(400).json({ erro: 'A nova senha deve ser diferente da atual.' });
+
+  try {
+    const [linhas] = await pool.query(
+      'SELECT id_usuario, senha_hash, ativo FROM usuarios WHERE LOWER(usuario) = LOWER(?)',
+      [usuario]
+    );
+    const encontrado = linhas[0];
+
+    if (!encontrado || !senhaConfere(senhaAtual, encontrado.senha_hash)) {
+      return res.status(401).json({ erro: 'Usuário ou senha atual incorretos.' });
+    }
+    if (!encontrado.ativo) {
+      return res.status(403).json({ erro: 'Usuário inativo. Procure um administrador.' });
+    }
+
+    await pool.query('UPDATE usuarios SET senha_hash = ? WHERE id_usuario = ?',
+      [gerarHashSenha(novaSenha), encontrado.id_usuario]);
+    res.json({ mensagem: 'Senha alterada com sucesso.' });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+app.get('/api/usuarios', async (_req, res) => {
+  try {
+    const [linhas] = await pool.query(`
+      SELECT id_usuario AS codigo, usuario, nome, perfil, ativo, data_cadastro AS dataCadastro
+      FROM usuarios
+      ORDER BY id_usuario
+    `);
+    res.json(linhas.map(l => ({ ...l, ativo: Boolean(l.ativo) })));
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+app.post('/api/usuarios', async (req, res) => {
+  const erroValidacao = validarUsuario(req.body || {}, true);
+  if (erroValidacao) return res.status(400).json({ erro: erroValidacao });
+
+  const usuario = String(req.body.usuario).trim();
+  const perfil = normalizarPerfil(req.body.perfil);
+  const ativo = req.body.ativo === false || req.body.ativo === 'false' ? 0 : 1;
+
+  try {
+    const [existentes] = await pool.query(
+      'SELECT id_usuario FROM usuarios WHERE LOWER(usuario) = LOWER(?)', [usuario]
+    );
+    if (existentes.length) return res.status(409).json({ erro: 'Já existe um usuário com esse login.' });
+
+    const [resultado] = await pool.query(
+      'INSERT INTO usuarios (usuario, nome, senha_hash, perfil, ativo, data_cadastro) VALUES (?, ?, ?, ?, ?, NOW())',
+      [usuario, toNull(req.body.nome), gerarHashSenha(req.body.senha), perfil, ativo]
+    );
+    res.status(201).json({ codigo: resultado.insertId, usuario, nome: req.body.nome || null, perfil, ativo: Boolean(ativo) });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+app.put('/api/usuarios/:codigo', async (req, res) => {
+  const erroValidacao = validarUsuario(req.body || {}, false);
+  if (erroValidacao) return res.status(400).json({ erro: erroValidacao });
+
+  const codigo = Number(req.params.codigo);
+  const usuario = String(req.body.usuario).trim();
+  const perfil = normalizarPerfil(req.body.perfil);
+  const ativo = req.body.ativo === false || req.body.ativo === 'false' ? 0 : 1;
+
+  try {
+    const [existentes] = await pool.query(
+      'SELECT id_usuario FROM usuarios WHERE LOWER(usuario) = LOWER(?) AND id_usuario <> ?', [usuario, codigo]
+    );
+    if (existentes.length) return res.status(409).json({ erro: 'Já existe um usuário com esse login.' });
+
+    if ((perfil !== 'Admin' || !ativo) && await contarAdminsAtivos(codigo) === 0) {
+      return res.status(400).json({ erro: 'O sistema precisa manter pelo menos um Admin ativo.' });
+    }
+
+    const campos = ['usuario = ?', 'nome = ?', 'perfil = ?', 'ativo = ?'];
+    const valores = [usuario, toNull(req.body.nome), perfil, ativo];
+    if (req.body.senha) {
+      campos.push('senha_hash = ?');
+      valores.push(gerarHashSenha(req.body.senha));
+    }
+    valores.push(codigo);
+
+    const [resultado] = await pool.query(`UPDATE usuarios SET ${campos.join(', ')} WHERE id_usuario = ?`, valores);
+    if (!resultado.affectedRows) return res.status(404).json({ erro: 'Usuário não encontrado.' });
+    res.json({ mensagem: 'Usuário atualizado com sucesso.' });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+app.delete('/api/usuarios/:codigo', async (req, res) => {
+  const codigo = Number(req.params.codigo);
+  try {
+    if (await contarAdminsAtivos(codigo) === 0) {
+      return res.status(400).json({ erro: 'O sistema precisa manter pelo menos um Admin ativo.' });
+    }
+    const [resultado] = await pool.query('DELETE FROM usuarios WHERE id_usuario = ?', [codigo]);
+    if (!resultado.affectedRows) return res.status(404).json({ erro: 'Usuário não encontrado.' });
+    res.json({ mensagem: 'Usuário excluído com sucesso.' });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+// Cria a tabela de usuários e, se estiver vazia, os quatro acessos padrão (senha 1234).
+async function garantirTabelaUsuarios() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS usuarios (
+      id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+      usuario VARCHAR(50) NOT NULL UNIQUE,
+      nome VARCHAR(100) NULL,
+      senha_hash VARCHAR(200) NOT NULL,
+      perfil VARCHAR(20) NOT NULL DEFAULT 'Vendedor',
+      ativo TINYINT(1) NOT NULL DEFAULT 1,
+      data_cadastro DATETIME NULL
+    )
+  `);
+
+  const [[{ total }]] = await pool.query('SELECT COUNT(*) AS total FROM usuarios');
+  if (Number(total) > 0) return;
+
+  for (const perfil of PERFIS_USUARIO) {
+    await pool.query(
+      'INSERT INTO usuarios (usuario, nome, senha_hash, perfil, ativo, data_cadastro) VALUES (?, ?, ?, ?, 1, NOW())',
+      [perfil, perfil, gerarHashSenha('1234'), perfil]
+    );
+  }
+  console.log('Usuários padrão criados (Admin, Gerente, Vendedor, Estoquista / senha 1234).');
+}
+
 const porta = process.env.PORT || 3000;
 
 async function garantirColuna(tabela, nome, definicao) {
@@ -2498,6 +2811,7 @@ async function garantirCamposCadastro() {
 }
 
 garantirCamposCadastro()
+  .then(garantirTabelaUsuarios)
   .then(() => {
     app.listen(porta, async (erro) => {
       if (erro) {
