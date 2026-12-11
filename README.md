@@ -1,4 +1,4 @@
-# Sistema Kaneko Web — Sistema de Vendas Simples
+# SohaFlux — Sistema de Vendas Simples
 
 Sistema de gerenciamento de vendas desenvolvido com HTML, CSS, JavaScript e Node.js + Express, integrado a banco de dados MySQL.
 
@@ -43,8 +43,8 @@ Sistema de gerenciamento de vendas desenvolvido com HTML, CSS, JavaScript e Node
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/SistemaKaneko_Web.git
-cd SistemaKaneko_Web
+git clone https://github.com/SohaFarhat/CC_Soha_Farhat_2026_2_SEM.git
+cd CC_Soha_Farhat_2026_2_SEM
 ```
 
 ### 2. Configure o banco de dados
@@ -98,7 +98,7 @@ Abra o arquivo `index.html` com o **Live Server** do VS Code (porta padrão conf
 ## Estrutura do Projeto
 
 ```
-SistemaKaneko_Web/
+CC_Soha_Farhat_2026_2_SEM/
 ├── index.html                           # Interface principal
 ├── script.js                            # Lógica do frontend
 ├── style.css                            # Estilos

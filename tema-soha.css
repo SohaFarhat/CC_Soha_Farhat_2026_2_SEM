@@ -57,7 +57,7 @@ body {
   box-shadow: none;
 }
 
-#sistemaPrincipal .cabecalho h1.marca-kaneko {
+#sistemaPrincipal .cabecalho h1.marca-soha {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -448,7 +448,7 @@ body.tema-escuro {
   border-right: 1px solid var(--menu-divisor);
 }
 
-#sistemaPrincipal .cabecalho h1.marca-kaneko {
+#sistemaPrincipal .cabecalho h1.marca-soha {
   color: var(--sidebar-texto);
   font-size: 1.32rem;
   letter-spacing: -.04em;
