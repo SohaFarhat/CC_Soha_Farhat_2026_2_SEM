@@ -3,7 +3,7 @@ SOHAFLUX — ATUALIZAÇÃO DE COMPRAS, CADASTROS E VENDAS
 ATUALIZAR A INSTALAÇÃO ATUAL
 
 1. Pare o backend.
-2. Copie index.html, script.js, calculo-venda.js, tema-kaneko.css e
+2. Copie index.html, script.js, calculo-venda.js, tema-soha.css e
    backend/server.js deste ZIP para os mesmos locais da sua pasta atual.
    O arquivo calculo-venda.js fica ao lado de index.html.
 3. Mantenha o seu backend/.env e o seu banco MySQL. Para atualizar
